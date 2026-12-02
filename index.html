@@ -2822,6 +2822,7 @@
         alert("Inicia sesión como administrador para eliminar registros.");
         return;
       }
+      const targetRec = getRecords().find((r) => r.id === id);
       if (editingQuoteId === id) {
         cancelQuoteEdit();
       }
@@ -2831,8 +2832,27 @@
 
       if (window.__CLOUD_DB__) {
         try {
-          const { db, collection, doc, deleteDoc } = window.__CLOUD_DB__;
-          await deleteDoc(doc(collection(db, "records"), id));
+          const { db, collection, doc, deleteDoc, getDocs } = window.__CLOUD_DB__;
+          const colRef = collection(db, "records");
+
+          await deleteDoc(doc(colRef, id)).catch(() => {});
+
+          const snap = await getDocs(colRef);
+          const deletions = [];
+          snap.forEach((d) => {
+            const data = d.data() || {};
+            const sameId = d.id === id || data.id === id;
+            const sameFallback =
+              targetRec &&
+              data.client === targetRec.client &&
+              data.amountOrTerm === targetRec.amountOrTerm &&
+              data.type === targetRec.type;
+
+            if (sameId || sameFallback) {
+              deletions.push(deleteDoc(doc(colRef, d.id)));
+            }
+          });
+          await Promise.all(deletions);
         } catch (err) {
           console.warn("Error eliminando registro en nube:", err);
         }
@@ -2992,7 +3012,10 @@
 
       const qRecords = query(collection(db, "records"), orderBy("id", "desc"));
       onSnapshot(qRecords, (snap) => {
-        const cloudRecords = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        const cloudRecords = snap.docs.map((d) => {
+          const data = d.data() || {};
+          return { ...data, id: data.id || d.id };
+        });
         saveRecords(cloudRecords);
         renderHistory();
       });
