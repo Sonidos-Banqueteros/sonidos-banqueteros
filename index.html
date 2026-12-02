@@ -64,7 +64,7 @@
 
     .auth-panel {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       background: var(--bg-card);
       border: 1px solid var(--line-strong);
       border-radius: 20px;
@@ -74,8 +74,8 @@
     }
 
     .auth-logo-wrap {
-      width: 116px;
-      height: 116px;
+      width: 112px;
+      height: 112px;
       margin: 0 auto 14px;
       border-radius: 50%;
       padding: 4px;
@@ -105,12 +105,12 @@
     .auth-subtitle {
       font-size: 0.86rem;
       color: var(--cyan-neon);
-      margin: 4px 0 20px;
+      margin: 4px 0 18px;
     }
 
     .profile-selector {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
       margin-bottom: 16px;
     }
@@ -119,7 +119,7 @@
       background: var(--bg-input);
       border: 1px solid var(--line-soft);
       color: var(--text-main);
-      padding: 13px 8px;
+      padding: 12px 10px;
       border-radius: 12px;
       font-weight: 700;
       font-size: 0.92rem;
@@ -540,17 +540,18 @@
       <div class="auth-subtitle">Acceso a Cotizador y Garantías</div>
 
       <div class="profile-selector">
-        <button type="button" class="profile-tile" data-boss="Papa" onclick="selectBoss('Papa')">Papá</button>
-        <button type="button" class="profile-tile" data-boss="Hermano" onclick="selectBoss('Hermano')">Hermano</button>
+        <button type="button" class="profile-tile" data-boss="Boche" onclick="selectBoss('Boche')">Boche</button>
+        <button type="button" class="profile-tile" data-boss="Luis" onclick="selectBoss('Luis')">Luis</button>
         <button type="button" class="profile-tile selected" data-boss="Gabo" onclick="selectBoss('Gabo')">Gabo</button>
+        <button type="button" class="profile-tile" data-boss="AdminPC" onclick="selectBoss('AdminPC')">PC Admin</button>
       </div>
 
       <input
         type="password"
         id="pin-input"
         class="pin-box"
-        maxlength="6"
-        placeholder="••••"
+        maxlength="8"
+        placeholder="••••••"
         onkeydown="if(event.key==='Enter') loginWithPin()"
       />
 
@@ -578,7 +579,7 @@
           <p>Car Sound • Cotizador, Garantías y Control</p>
           <div class="status-strip">
             <span id="active-user-pill" class="chip chip-user">Sin sesión activa</span>
-            <span id="admin-role-pill" class="chip chip-admin" style="display: none;">Admin: Esta computadora</span>
+            <span id="admin-role-pill" class="chip chip-admin" style="display: none;">Admin exclusivo: Esta PC</span>
             <span id="sync-status-pill" class="chip chip-sync">Modo local (listo para Firestore)</span>
           </div>
         </div>
@@ -588,7 +589,7 @@
         <button type="button" class="nav-btn active" data-tab="cotizador" onclick="switchTab('cotizador')">1. Cotizador</button>
         <button type="button" class="nav-btn" data-tab="garantias" onclick="switchTab('garantias')">2. Garantías</button>
         <button type="button" class="nav-btn" data-tab="historial" onclick="switchTab('historial')">3. Historial</button>
-        <button type="button" class="nav-btn" data-tab="dispositivos" onclick="switchTab('dispositivos')">4. 3 Dispositivos</button>
+        <button type="button" class="nav-btn" data-tab="dispositivos" onclick="switchTab('dispositivos')">4. Dispositivos</button>
         <button type="button" class="action-btn ghost mini" onclick="logoutSession()">Cambiar perfil</button>
       </nav>
     </header>
@@ -659,7 +660,7 @@
             </div>
           </div>
           <p class="hint-text" style="margin-top: 12px;">
-            Las cotizaciones guardadas aparecen en el historial para consulta desde esta computadora de administración y los 3 teléfonos.
+            Las cotizaciones guardadas aparecen en el historial para consulta desde la PC Admin y los teléfonos.
           </p>
         </div>
       </div>
@@ -712,7 +713,7 @@
                 <th>Cliente / Folio</th>
                 <th>Detalle</th>
                 <th>Monto / Vigencia</th>
-                <th>Jefe</th>
+                <th>Usuario</th>
                 <th>Acción</th>
               </tr>
             </thead>
@@ -726,41 +727,41 @@
       </div>
     </section>
 
-    <!-- 4. 3 DISPOSITIVOS Y ADMINISTRACIÓN -->
+    <!-- 4. DISPOSITIVOS Y ADMINISTRACIÓN EXCLUSIVA DE TU PC -->
     <section id="tab-dispositivos" class="view-section">
       <div class="two-col">
         <div class="surface-card">
-          <h2>Estado de los 3 Dispositivos</h2>
+          <h2>Estado de Dispositivos</h2>
           <p class="hint-text" style="margin-bottom: 12px;">
-            Perfiles habilitados: <strong>Papá</strong>, <strong>Hermano</strong> y <strong>Gabo</strong>. Esta computadora queda configurada como equipo de administración.
+            <strong>PC Admin</strong> es exclusivo de tu computadora. Los perfiles <strong>Boche</strong>, <strong>Luis</strong> y <strong>Gabo</strong> son para los teléfonos.
           </p>
           <div id="devices-container"></div>
         </div>
 
         <div class="surface-card">
-          <h2>Panel de Administración (Esta Computadora)</h2>
-          <p class="hint-text" style="margin-bottom: 12px;">
-            Desde este equipo puedes actualizar PINs, liberar cupos vinculados y administrar registros.
+          <h2>Administración (Exclusiva PC Admin)</h2>
+          <p id="admin-lock-note" class="hint-text" style="margin-bottom: 12px;">
+            Solo la computadora vinculada en <strong>PC Admin</strong> puede cambiar PINs, liberar cupos o borrar el historial.
           </p>
 
           <div class="fields-grid">
             <div class="input-group">
               <label for="admin-target-boss">Perfil a ajustar</label>
               <select id="admin-target-boss">
-                <option value="Papa">Papá</option>
-                <option value="Hermano">Hermano</option>
+                <option value="Boche">Boche</option>
+                <option value="Luis">Luis</option>
                 <option value="Gabo">Gabo</option>
+                <option value="AdminPC">PC Admin</option>
               </select>
             </div>
             <div class="input-group">
-              <label for="admin-new-pin">Nuevo PIN (4 a 6 dígitos)</label>
-              <input id="admin-new-pin" type="text" maxlength="6" placeholder="••••" />
+              <label for="admin-new-pin">Nuevo PIN (solo números, 4 a 8 dígitos)</label>
+              <input id="admin-new-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="••••••" />
             </div>
           </div>
 
           <div class="action-row">
             <button type="button" class="action-btn" onclick="updateBossPin()">Actualizar PIN</button>
-            <button type="button" class="action-btn ghost" onclick="markThisPcAsAdmin()">Marcar esta PC como Admin</button>
             <button type="button" class="action-btn danger" onclick="clearAllHistory()">Borrar historial</button>
           </div>
           <div id="admin-feedback" class="feedback-text" style="text-align: left;"></div>
@@ -824,8 +825,7 @@
   </script>
 
   <script>
-    // Sube tu imagen del logo al repositorio y pon aquí su nombre exacto (ej. "./logo-banqueteros.jpg")
-    const LOGO_SRC = "./logo-banqueteros.png";
+    const LOGO_SRC = "./logosbs.jpeg";
 
     const FALLBACK_LOGO_SVG =
       "data:image/svg+xml;utf8," +
@@ -851,23 +851,25 @@
     }
 
     const STORAGE_KEYS = {
-      session: "csb_session_v1",
-      pins: "csb_pins_v1",
-      devices: "csb_devices_v1",
-      records: "csb_records_v1",
-      adminPc: "csb_admin_pc_v1"
+      session: "csb_session_v4",
+      pins: "csb_pins_v4",
+      devices: "csb_devices_v4",
+      records: "csb_records_v4"
     };
 
+    // PINs numéricos complejos (ocultos en la interfaz)
     const DEFAULT_PINS = {
-      Papa: "1111",
-      Hermano: "2222",
-      Gabo: "3333"
+      Boche: "507394",
+      Luis: "916482",
+      Gabo: "372859",
+      AdminPC: "849271"
     };
 
     const BOSS_LABELS = {
-      Papa: "Papá",
-      Hermano: "Hermano",
-      Gabo: "Gabo"
+      Boche: "Boche",
+      Luis: "Luis",
+      Gabo: "Gabo",
+      AdminPC: "PC Admin"
     };
 
     let selectedBoss = "Gabo";
@@ -882,10 +884,9 @@
       return id;
     }
 
-    function isDesktopBrowser() {
+    function isMobileBrowser() {
       const ua = navigator.userAgent || "";
-      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
-      return !isMobile || localStorage.getItem(STORAGE_KEYS.adminPc) === "true";
+      return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
     }
 
     function getPins() {
@@ -932,9 +933,16 @@
       }
     }
 
-    function hasAdminPrivileges() {
+    function hasExclusiveAdmin() {
+      const devices = getDevices();
+      const adminSlot = devices.AdminPC;
       const session = getSession();
-      return isDesktopBrowser() || (session && session.boss === "Gabo");
+      const myDeviceId = getDeviceId();
+
+      if (!adminSlot || !adminSlot.deviceId) return false;
+      const isThisPc = adminSlot.deviceId === myDeviceId;
+      const sessionMatchesAdmin = session && session.boss === "AdminPC" && session.deviceId === myDeviceId;
+      return isThisPc && Boolean(sessionMatchesAdmin);
     }
 
     function selectBoss(boss) {
@@ -948,38 +956,62 @@
       document.getElementById("pin-input").focus();
     }
 
+    async function syncDeviceToCloud(boss, info) {
+      if (!window.__CLOUD_DB__) return;
+      try {
+        const { db, doc, setDoc, deleteDoc, collection } = window.__CLOUD_DB__;
+        const ref = doc(collection(db, "devices"), boss);
+        if (info) {
+          await setDoc(ref, { boss, ...info });
+        } else {
+          await deleteDoc(ref);
+        }
+      } catch (err) {
+        console.warn("No se pudo sincronizar dispositivo en nube:", err);
+      }
+    }
+
     async function loginWithPin() {
       const pinInput = document.getElementById("pin-input");
       const msg = document.getElementById("auth-msg");
       const enteredPin = pinInput.value.trim();
       const pins = getPins();
 
-      if (enteredPin !== String(pins[selectedBoss])) {
+      if (!/^\d+$/.test(enteredPin) || enteredPin !== String(pins[selectedBoss])) {
         msg.textContent = "PIN incorrecto para " + BOSS_LABELS[selectedBoss] + ".";
         msg.className = "feedback-text";
         return;
       }
 
-      const devices = getDevices();
       const myDeviceId = getDeviceId();
-      const existing = devices[selectedBoss];
 
-      if (existing && existing.deviceId !== myDeviceId && !isDesktopBrowser()) {
-        msg.textContent = "Este perfil ya está vinculado a otro equipo (" + existing.deviceId + ").";
-        msg.className = "feedback-text";
-        return;
+      if (selectedBoss === "AdminPC") {
+        if (isMobileBrowser()) {
+          msg.textContent = "PC Admin solo se puede vincular desde tu computadora.";
+          msg.className = "feedback-text";
+          return;
+        }
+        const devices = getDevices();
+        if (devices.AdminPC && devices.AdminPC.deviceId && devices.AdminPC.deviceId !== myDeviceId) {
+          msg.textContent = "PC Admin ya está asignada exclusivamente a otra computadora (" + devices.AdminPC.deviceId + ").";
+          msg.className = "feedback-text";
+          return;
+        }
       }
 
-      if (isDesktopBrowser()) {
-        localStorage.setItem(STORAGE_KEYS.adminPc, "true");
-      }
-
-      devices[selectedBoss] = {
+      const devices = getDevices();
+      const deviceInfo = {
         deviceId: myDeviceId,
-        label: isDesktopBrowser() ? "PC Administración (" + myDeviceId + ")" : "Teléfono (" + myDeviceId + ")",
+        label:
+          selectedBoss === "AdminPC"
+            ? "PC Administración Exclusiva (" + myDeviceId + ")"
+            : (isMobileBrowser() ? "Teléfono (" : "Equipo (") + myDeviceId + ")",
         updatedAt: new Date().toISOString()
       };
+
+      devices[selectedBoss] = deviceInfo;
       saveDevices(devices);
+      await syncDeviceToCloud(selectedBoss, deviceInfo);
 
       const session = {
         boss: selectedBoss,
@@ -987,15 +1019,6 @@
         loginAt: new Date().toISOString()
       };
       localStorage.setItem(STORAGE_KEYS.session, JSON.stringify(session));
-
-      if (window.__CLOUD_DB__) {
-        try {
-          const { db, doc, setDoc, collection } = window.__CLOUD_DB__;
-          await setDoc(doc(collection(db, "devices"), selectedBoss), devices[selectedBoss]);
-        } catch (err) {
-          console.warn("No se pudo guardar dispositivo en nube:", err);
-        }
-      }
 
       pinInput.value = "";
       document.getElementById("auth-overlay").classList.add("hidden");
@@ -1187,7 +1210,7 @@
     function renderHistory() {
       const tbody = document.getElementById("history-tbody");
       const records = getRecords();
-      const admin = hasAdminPrivileges();
+      const admin = hasExclusiveAdmin();
 
       if (!records.length) {
         tbody.innerHTML = `<tr><td colspan="7" class="hint-text">Sin registros todavía.</td></tr>`;
@@ -1218,8 +1241,8 @@
     }
 
     function deleteRecord(id) {
-      if (!hasAdminPrivileges()) {
-        alert("Solo el equipo de administración puede eliminar registros.");
+      if (!hasExclusiveAdmin()) {
+        alert("Solo PC Admin en tu computadora puede eliminar registros.");
         return;
       }
       const updated = getRecords().filter((r) => r.id !== id);
@@ -1228,8 +1251,8 @@
     }
 
     function clearAllHistory() {
-      if (!hasAdminPrivileges()) {
-        alert("Solo el equipo de administración puede borrar el historial.");
+      if (!hasExclusiveAdmin()) {
+        alert("Solo PC Admin en tu computadora puede borrar el historial.");
         return;
       }
       if (!confirm("¿Borrar todos los registros del historial local?")) return;
@@ -1243,17 +1266,17 @@
     function renderDevices() {
       const container = document.getElementById("devices-container");
       const devices = getDevices();
-      const admin = hasAdminPrivileges();
-      const bosses = ["Papa", "Hermano", "Gabo"];
+      const admin = hasExclusiveAdmin();
+      const slots = ["AdminPC", "Boche", "Luis", "Gabo"];
 
-      container.innerHTML = bosses
-        .map((boss) => {
-          const info = devices[boss];
+      container.innerHTML = slots
+        .map((slot) => {
+          const info = devices[slot];
           const isLinked = Boolean(info && info.deviceId);
           return `
             <div class="device-slot">
               <div>
-                <strong>${BOSS_LABELS[boss]}</strong>
+                <strong>${BOSS_LABELS[slot]}</strong>
                 <div class="hint-text">${isLinked ? escapeHtml(info.label) : "Sin equipo vinculado"}</div>
               </div>
               <div style="display: flex; align-items: center; gap: 8px;">
@@ -1261,8 +1284,8 @@
                   ${isLinked ? "Vinculado" : "Disponible"}
                 </span>
                 ${
-                  isLinked && admin
-                    ? `<button type="button" class="action-btn ghost mini" onclick="releaseDeviceSlot('${boss}')">Liberar Cupo</button>`
+                  isLinked && admin && slot !== "AdminPC"
+                    ? `<button type="button" class="action-btn ghost mini" onclick="releaseDeviceSlot('${slot}')">Liberar Cupo</button>`
                     : ""
                 }
               </div>
@@ -1272,31 +1295,36 @@
         .join("");
     }
 
-    function releaseDeviceSlot(boss) {
-      if (!hasAdminPrivileges()) {
-        alert("Solo el equipo de administración puede liberar cupos.");
+    async function releaseDeviceSlot(slot) {
+      if (!hasExclusiveAdmin()) {
+        alert("Solo PC Admin puede liberar cupos.");
+        return;
+      }
+      if (slot === "AdminPC") {
+        alert("PC Admin está bloqueada exclusivamente para tu computadora.");
         return;
       }
       const devices = getDevices();
-      delete devices[boss];
+      delete devices[slot];
       saveDevices(devices);
+      await syncDeviceToCloud(slot, null);
       renderDevices();
       const fb = document.getElementById("admin-feedback");
-      fb.textContent = "Cupo liberado para " + BOSS_LABELS[boss] + ".";
+      fb.textContent = "Cupo liberado para " + BOSS_LABELS[slot] + ".";
       fb.className = "feedback-text ok";
     }
 
     function updateBossPin() {
-      if (!hasAdminPrivileges()) {
-        alert("Solo el equipo de administración puede cambiar PINs.");
+      if (!hasExclusiveAdmin()) {
+        alert("Solo PC Admin puede cambiar PINs.");
         return;
       }
       const target = document.getElementById("admin-target-boss").value;
       const newPin = document.getElementById("admin-new-pin").value.trim();
       const fb = document.getElementById("admin-feedback");
 
-      if (!/^\d{4,6}$/.test(newPin)) {
-        fb.textContent = "Ingresa un PIN numérico de 4 a 6 dígitos.";
+      if (!/^\d{4,8}$/.test(newPin)) {
+        fb.textContent = "Ingresa un PIN numérico (solo números, de 4 a 8 dígitos).";
         fb.className = "feedback-text";
         return;
       }
@@ -1309,26 +1337,27 @@
       fb.className = "feedback-text ok";
     }
 
-    function markThisPcAsAdmin() {
-      localStorage.setItem(STORAGE_KEYS.adminPc, "true");
-      const fb = document.getElementById("admin-feedback");
-      fb.textContent = "Esta computadora quedó configurada como equipo de administración.";
-      fb.className = "feedback-text ok";
-      refreshUI();
-    }
-
     function refreshUI() {
       const session = getSession();
       const userPill = document.getElementById("active-user-pill");
       const adminPill = document.getElementById("admin-role-pill");
+      const adminNote = document.getElementById("admin-lock-note");
+      const isAdmin = hasExclusiveAdmin();
 
       if (session) {
-        userPill.textContent = `Jefe activo: ${BOSS_LABELS[session.boss]} • ${session.deviceId}`;
+        const labelBoss = BOSS_LABELS[session.boss] || session.boss;
+        userPill.textContent = `Activo: ${labelBoss} • ${session.deviceId}`;
       } else {
         userPill.textContent = "Sin sesión activa";
       }
 
-      adminPill.style.display = hasAdminPrivileges() ? "inline-flex" : "none";
+      adminPill.style.display = isAdmin ? "inline-flex" : "none";
+      if (adminNote) {
+        adminNote.textContent = isAdmin
+          ? "Sesión verificada en PC Admin: tienes control total sobre PINs, cupos e historial."
+          : "Solo la computadora vinculada en PC Admin puede cambiar PINs, liberar cupos o borrar el historial.";
+      }
+
       renderQuoteSummary();
       renderHistory();
       renderDevices();
@@ -1345,23 +1374,48 @@
     window.initCloudListeners = function () {
       if (!window.__CLOUD_DB__) return;
       const { db, collection, onSnapshot, query, orderBy } = window.__CLOUD_DB__;
-      const q = query(collection(db, "records"), orderBy("id", "desc"));
-      onSnapshot(q, (snap) => {
+
+      const qRecords = query(collection(db, "records"), orderBy("id", "desc"));
+      onSnapshot(qRecords, (snap) => {
         const cloudRecords = snap.docs.map((d) => d.data());
         if (cloudRecords.length) {
           saveRecords(cloudRecords);
           renderHistory();
         }
       });
+
+      onSnapshot(collection(db, "devices"), (snap) => {
+        const current = getDevices();
+        const cloudMap = {};
+        snap.docs.forEach((d) => {
+          const data = d.data();
+          const key = data.boss || d.id;
+          if (key) {
+            cloudMap[key] = {
+              deviceId: data.deviceId,
+              label: data.label,
+              updatedAt: data.updatedAt
+            };
+          }
+        });
+        saveDevices({ ...current, ...cloudMap });
+        renderDevices();
+        refreshUI();
+      });
     };
+
+    document.getElementById("pin-input").addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "");
+    });
+
+    document.getElementById("admin-new-pin").addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "");
+    });
 
     document.getElementById("cot-instalacion").addEventListener("input", renderQuoteSummary);
 
     window.addEventListener("DOMContentLoaded", () => {
       applyLogos();
-      if (isDesktopBrowser()) {
-        localStorage.setItem(STORAGE_KEYS.adminPc, "true");
-      }
       const session = getSession();
       if (session) {
         document.getElementById("auth-overlay").classList.add("hidden");
