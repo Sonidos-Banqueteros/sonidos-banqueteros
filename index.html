@@ -80,23 +80,16 @@
       background: var(--panel-2);
       border: 1px solid var(--border);
       color: #fff;
-      padding: 12px 8px;
+      padding: 14px 8px;
       border-radius: 10px;
       cursor: pointer;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       transition: 0.2s;
     }
     .boss-btn:hover, .boss-btn.selected {
       background: var(--accent);
       border-color: var(--accent-bright);
-    }
-    .boss-btn small {
-      display: block;
-      font-weight: 400;
-      font-size: 0.72rem;
-      color: #cbd5e1;
-      margin-top: 3px;
     }
 
     .pin-input {
@@ -357,18 +350,9 @@
       <p class="sub">Selecciona tu perfil e ingresa tu PIN de acceso</p>
 
       <div class="boss-grid">
-        <button type="button" class="boss-btn" data-boss="Papa" onclick="selectBoss('Papa')">
-          Papá
-          <small>PIN inicial: 1111</small>
-        </button>
-        <button type="button" class="boss-btn" data-boss="Hermano" onclick="selectBoss('Hermano')">
-          Hermano
-          <small>PIN inicial: 2222</small>
-        </button>
-        <button type="button" class="boss-btn selected" data-boss="Gabo" onclick="selectBoss('Gabo')">
-          Gabo
-          <small>PIN inicial: 3333</small>
-        </button>
+        <button type="button" class="boss-btn" data-boss="Papa" onclick="selectBoss('Papa')">Papá</button>
+        <button type="button" class="boss-btn" data-boss="Hermano" onclick="selectBoss('Hermano')">Hermano</button>
+        <button type="button" class="boss-btn selected" data-boss="Gabo" onclick="selectBoss('Gabo')">Gabo</button>
       </div>
 
       <input
