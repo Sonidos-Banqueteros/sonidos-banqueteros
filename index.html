@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sonidos Banqueteros — Cotizador y Garantías</title>
+  <title>Sonidos Banqueteros — Trabajos, Cotizador y Garantías</title>
   <style>
     :root {
       --bg-dark: #050811;
       --bg-surface: #0b1220;
-      --bg-card: rgba(13, 22, 40, 0.88);
+      --bg-card: rgba(13, 22, 40, 0.9);
       --bg-input: #111d34;
       --blue-core: #1d4ed8;
       --blue-glow: #3b82f6;
@@ -40,11 +40,11 @@
     }
 
     .app-shell {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
     }
 
-    /* MODAL DE ACCESO */
+    /* MODAL DE ACCESO STAFF */
     #auth-overlay {
       position: fixed;
       inset: 0;
@@ -74,8 +74,8 @@
     }
 
     .auth-logo-wrap {
-      width: 112px;
-      height: 112px;
+      width: 104px;
+      height: 104px;
       margin: 0 auto 14px;
       border-radius: 50%;
       padding: 4px;
@@ -238,6 +238,12 @@
       font-weight: 600;
     }
 
+    .chip-client {
+      background: rgba(0, 210, 255, 0.14);
+      border: 1px solid rgba(0, 210, 255, 0.35);
+      color: #7dd3fc;
+    }
+
     .chip-user {
       background: rgba(34, 197, 94, 0.14);
       border: 1px solid rgba(34, 197, 94, 0.35);
@@ -245,9 +251,9 @@
     }
 
     .chip-admin {
-      background: rgba(0, 210, 255, 0.14);
-      border: 1px solid rgba(0, 210, 255, 0.4);
-      color: #7dd3fc;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #93c5fd;
     }
 
     .chip-sync {
@@ -261,16 +267,17 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
     }
 
     .nav-btn {
       background: var(--bg-input);
       color: var(--text-dim);
       border: 1px solid var(--line-soft);
-      padding: 10px 15px;
+      padding: 10px 14px;
       border-radius: 11px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -285,6 +292,10 @@
       color: #fff;
       border-color: var(--cyan-neon);
       box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .admin-only-nav.hidden {
+      display: none;
     }
 
     /* SECCIONES */
@@ -328,6 +339,224 @@
       justify-content: space-between;
     }
 
+    /* VITRINA CLIENTE */
+    .hero-showcase {
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.22), rgba(13, 22, 40, 0.94));
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .hero-showcase h2 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .hero-showcase p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      max-width: 680px;
+      line-height: 1.45;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-pill {
+      background: var(--bg-input);
+      color: var(--text-dim);
+      border: 1px solid var(--line-soft);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .filter-pill.active,
+    .filter-pill:hover {
+      background: linear-gradient(135deg, var(--blue-core), var(--blue-glow));
+      color: #fff;
+      border-color: var(--cyan-neon);
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .showcase-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .work-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan-neon);
+    }
+
+    .work-media {
+      height: 175px;
+      background: linear-gradient(135deg, #0c172e, #16284d);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .work-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .work-cat-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(5, 8, 17, 0.85);
+      border: 1px solid var(--cyan-neon);
+      color: var(--cyan-neon);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .work-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .work-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .work-vehicle {
+      font-size: 0.82rem;
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+
+    .work-desc {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      line-height: 1.42;
+    }
+
+    .work-process {
+      background: rgba(17, 29, 52, 0.85);
+      border-left: 3px solid var(--cyan-neon);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      line-height: 1.38;
+    }
+
+    .work-footer {
+      padding: 12px 16px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .work-price {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #86efac;
+    }
+
+    .process-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .process-steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .process-steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-box {
+      background: var(--bg-input);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .step-num {
+      display: inline-block;
+      background: rgba(0, 210, 255, 0.16);
+      color: var(--cyan-neon);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .step-box h3 {
+      font-size: 0.94rem;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+
+    .step-box p {
+      font-size: 0.83rem;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
     .fields-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -367,8 +596,78 @@
       transition: border-color 0.2s ease;
     }
 
+    input[type="file"] {
+      padding: 7px 10px;
+      font-size: 0.82rem;
+    }
+
     input:focus, select:focus, textarea:focus {
       border-color: var(--cyan-neon);
+    }
+
+    .stage-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .stage-preview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stage-box {
+      background: var(--bg-input);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .stage-box small {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--cyan-neon);
+      margin-bottom: 6px;
+    }
+
+    .stage-box img {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: #070e1d;
+    }
+
+    .stage-empty {
+      height: 125px;
+      border-radius: 8px;
+      border: 1px dashed rgba(148, 163, 184, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      text-align: center;
+      padding: 8px;
+    }
+
+    .history-thumbs {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .history-thumbs img {
+      width: 54px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 210, 255, 0.35);
     }
 
     .action-btn {
@@ -381,6 +680,11 @@
       font-size: 0.88rem;
       cursor: pointer;
       transition: 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     .action-btn:hover {
@@ -402,6 +706,11 @@
       color: #041b0c;
     }
 
+    .action-btn.pdf-btn {
+      background: linear-gradient(135deg, #0284c7, #00d2ff);
+      color: #041322;
+    }
+
     .action-btn.danger {
       background: linear-gradient(135deg, #b91c1c, #ef4444);
       color: #fff;
@@ -420,7 +729,6 @@
       margin-top: 14px;
     }
 
-    /* RESUMEN DE COTIZACIÓN */
     .quote-summary {
       background: var(--bg-input);
       border: 1px solid var(--line-soft);
@@ -431,6 +739,7 @@
     .summary-row {
       display: flex;
       justify-content: space-between;
+      gap: 12px;
       margin-bottom: 9px;
       font-size: 0.92rem;
       color: #cbd5e1;
@@ -443,7 +752,7 @@
       margin-top: 10px;
       padding-top: 12px;
       border-top: 1px solid rgba(148, 163, 184, 0.2);
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--cyan-neon);
     }
@@ -467,7 +776,6 @@
       font-size: 0.88rem;
     }
 
-    /* DISPOSITIVOS */
     .device-slot {
       background: var(--bg-input);
       border: 1px solid var(--line-soft);
@@ -500,7 +808,6 @@
       border: 1px solid rgba(245, 158, 11, 0.35);
     }
 
-    /* TABLA HISTORIAL */
     table {
       width: 100%;
       border-collapse: collapse;
@@ -511,6 +818,7 @@
       text-align: left;
       padding: 10px 8px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      vertical-align: top;
     }
 
     th {
@@ -522,22 +830,24 @@
       color: var(--text-dim);
       font-size: 0.84rem;
     }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
   </style>
 </head>
 <body>
-  <!-- ACCESO POR PERFIL Y PIN (PINS OCULTOS EN PANTALLA) -->
-  <div id="auth-overlay">
+  <!-- MODAL DE ACCESO EXCLUSIVO PARA ADMINISTRADORES / STAFF -->
+  <div id="auth-overlay" class="hidden">
     <div class="auth-panel">
       <div class="auth-logo-wrap">
-        <img
-          id="auth-logo"
-          class="auth-logo-img"
-          alt="Logo Sonidos Banqueteros"
-        />
+        <img id="auth-logo" class="auth-logo-img" alt="Logo Sonidos Banqueteros" />
       </div>
 
-      <div class="auth-title">Sonidos Banqueteros</div>
-      <div class="auth-subtitle">Acceso a Cotizador y Garantías</div>
+      <div class="auth-title">Acceso Administradores</div>
+      <div class="auth-subtitle">Sonidos Banqueteros • Staff y Control</div>
 
       <div class="profile-selector">
         <button type="button" class="profile-tile" data-boss="Boche" onclick="selectBoss('Boche')">Boche</button>
@@ -556,7 +866,11 @@
       />
 
       <button type="button" class="action-btn" style="width: 100%;" onclick="loginWithPin()">
-        Entrar y Vincular Equipo
+        Entrar al Panel Admin
+      </button>
+
+      <button type="button" class="action-btn ghost" style="width: 100%; margin-top: 8px;" onclick="closeAuthModal()">
+        Volver a Vista Cliente
       </button>
 
       <div id="auth-msg" class="feedback-text"></div>
@@ -568,17 +882,14 @@
     <header class="topbar">
       <div class="brand-cluster">
         <div class="header-logo-frame">
-          <img
-            id="header-logo"
-            class="header-logo-img"
-            alt="Logo Sonidos Banqueteros"
-          />
+          <img id="header-logo" class="header-logo-img" alt="Logo Sonidos Banqueteros" />
         </div>
         <div class="brand-info">
           <h1>Sonidos Banqueteros</h1>
-          <p>Car Sound • Cotizador, Garantías y Control</p>
+          <p>Car Sound • Trabajos Realizados, Cotizador y Garantías</p>
           <div class="status-strip">
-            <span id="active-user-pill" class="chip chip-user">Sin sesión activa</span>
+            <span id="mode-pill" class="chip chip-client">Modo: Vista Cliente</span>
+            <span id="active-user-pill" class="chip chip-user" style="display: none;">Sin sesión activa</span>
             <span id="admin-role-pill" class="chip chip-admin" style="display: none;">Admin exclusivo: Esta PC</span>
             <span id="sync-status-pill" class="chip chip-sync">Modo local (listo para Firestore)</span>
           </div>
@@ -586,19 +897,91 @@
       </div>
 
       <nav class="nav-group">
-        <button type="button" class="nav-btn active" data-tab="cotizador" onclick="switchTab('cotizador')">1. Cotizador</button>
-        <button type="button" class="nav-btn" data-tab="garantias" onclick="switchTab('garantias')">2. Garantías</button>
-        <button type="button" class="nav-btn" data-tab="historial" onclick="switchTab('historial')">3. Historial</button>
-        <button type="button" class="nav-btn" data-tab="dispositivos" onclick="switchTab('dispositivos')">4. Dispositivos</button>
-        <button type="button" class="action-btn ghost mini" onclick="logoutSession()">Cambiar perfil</button>
+        <button type="button" class="nav-btn active" data-tab="clientes" onclick="switchTab('clientes')">
+          Trabajos (Clientes)
+        </button>
+
+        <button type="button" class="nav-btn admin-only-nav hidden" data-tab="cotizador" onclick="switchTab('cotizador')">
+          Cotizador
+        </button>
+        <button type="button" class="nav-btn admin-only-nav hidden" data-tab="garantias" onclick="switchTab('garantias')">
+          Garantías
+        </button>
+        <button type="button" class="nav-btn admin-only-nav hidden" data-tab="historial" onclick="switchTab('historial')">
+          Historial
+        </button>
+        <button type="button" class="nav-btn admin-only-nav hidden" data-tab="dispositivos" onclick="switchTab('dispositivos')">
+          Dispositivos
+        </button>
+        <button type="button" class="nav-btn admin-only-nav hidden" data-tab="vitrina-admin" onclick="switchTab('vitrina-admin')">
+          Publicar Trabajos
+        </button>
+
+        <button type="button" id="open-admin-btn" class="action-btn mini" onclick="openAuthModal()">
+          Administradores
+        </button>
+        <button type="button" id="logout-admin-btn" class="action-btn ghost mini" style="display: none;" onclick="logoutSession()">
+          Salir a Cliente
+        </button>
       </nav>
     </header>
 
-    <!-- 1. COTIZADOR -->
-    <section id="tab-cotizador" class="view-section active">
+    <!-- APARTADO PARA CLIENTES: TRABAJOS HECHOS Y CÓMO SE HACEN -->
+    <section id="tab-clientes" class="view-section active">
+      <div class="hero-showcase">
+        <div>
+          <h2>Trabajos Realizados y Cómo Trabajamos</h2>
+          <p>
+            Conoce los proyectos armados en <strong>Sonidos Banqueteros</strong> y el proceso detrás de cada instalación:
+            diseño de cajones a medida, cableado protegido, alimentación estable y calibración limpia para que suene duro y claro.
+          </p>
+        </div>
+        <button type="button" class="action-btn confirm" onclick="scrollToProcess()">
+          Ver cómo se hacen los trabajos
+        </button>
+      </div>
+
+      <div class="filter-bar" id="showcase-filters">
+        <button type="button" class="filter-pill active" data-cat="Todos" onclick="setShowcaseCategory('Todos')">Todos los trabajos</button>
+        <button type="button" class="filter-pill" data-cat="Cajones Banqueteros" onclick="setShowcaseCategory('Cajones Banqueteros')">Cajones Banqueteros</button>
+        <button type="button" class="filter-pill" data-cat="Audio y Amplificación" onclick="setShowcaseCategory('Audio y Amplificación')">Audio y Amplificación</button>
+        <button type="button" class="filter-pill" data-cat="Instalación y Cableado" onclick="setShowcaseCategory('Instalación y Cableado')">Instalación y Cableado</button>
+      </div>
+
+      <div id="showcase-grid" class="showcase-grid"></div>
+
+      <div id="how-we-work-card" class="surface-card">
+        <h2>Cómo se hacen los trabajos en Sonidos Banqueteros</h2>
+        <div class="process-steps-grid">
+          <div class="step-box">
+            <span class="step-num">PASO 1</span>
+            <h3>Revisión y diseño</h3>
+            <p>Medimos el espacio del vehículo, revisamos tu sistema eléctrico y definimos el setup ideal según el estilo de sonido que buscas.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">PASO 2</span>
+            <h3>Armado y cajonería</h3>
+            <p>Fabricamos y ajustamos cajones, bases y montajes firmes con buen sellado y acabado limpio para evitar vibraciones.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">PASO 3</span>
+            <h3>Cableado y protección</h3>
+            <p>Tendemos líneas ordenadas con portafusibles, tierras sólidas y forro de protección lejos de zonas de calor o roce.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">PASO 4</span>
+            <h3>Calibración y entrega</h3>
+            <p>Ajustamos ganancias, cortes y frecuencias con cuidado para cuidar tus equipos y entregarte un sonido nítido y potente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APARTADO ADMINISTRADORES: 1. COTIZADOR CON FOTOS DE PROCESO Y RESULTADO -->
+    <section id="tab-cotizador" class="view-section">
       <div class="two-col">
         <div class="surface-card">
-          <h2>Nueva Cotización</h2>
+          <h2>Nueva Cotización y Avance del Trabajo</h2>
           <div class="fields-grid">
             <div class="input-group">
               <label for="cot-cliente">Cliente / Vehículo</label>
@@ -624,9 +1007,22 @@
               <label for="cot-instalacion">Instalación / Cableado ($)</label>
               <input id="cot-instalacion" type="number" min="0" step="10" value="0" />
             </div>
+
+            <div class="input-group">
+              <label for="cot-img-proceso-file">Foto: cómo se va realizando</label>
+              <input id="cot-img-proceso-file" type="file" accept="image/*" onchange="handleStageFile(this, 'progress')" />
+              <input id="cot-img-proceso-url" type="text" placeholder="O pega enlace / ruta de imagen de proceso" oninput="updateStagePreview()" />
+            </div>
+
+            <div class="input-group">
+              <label for="cot-img-final-file">Foto: cómo queda terminado</label>
+              <input id="cot-img-final-file" type="file" accept="image/*" onchange="handleStageFile(this, 'final')" />
+              <input id="cot-img-final-url" type="text" placeholder="O pega enlace / ruta de imagen final" oninput="updateStagePreview()" />
+            </div>
+
             <div class="input-group span-all">
-              <label for="cot-notas">Notas adicionales</label>
-              <textarea id="cot-notas" rows="2" placeholder="Detalles del montaje, calibración, tiempos..."></textarea>
+              <label for="cot-notas">Notas adicionales / Avance</label>
+              <textarea id="cot-notas" rows="2" placeholder="Detalles del montaje, cómo se armó, calibración, tiempos..."></textarea>
             </div>
           </div>
 
@@ -640,7 +1036,7 @@
         </div>
 
         <div class="surface-card">
-          <h2>Resumen</h2>
+          <h2>Resumen y Fotos del Trabajo</h2>
           <div class="quote-summary">
             <div class="summary-row">
               <span>Atiende:</span>
@@ -659,48 +1055,105 @@
               <span id="sum-total">$0.00</span>
             </div>
           </div>
+
+          <div class="stage-preview-grid">
+            <div class="stage-box">
+              <small>Cómo se va realizando</small>
+              <div id="preview-progress-box" class="stage-empty">Sin foto de proceso aún</div>
+            </div>
+            <div class="stage-box">
+              <small>Cómo queda terminado</small>
+              <div id="preview-final-box" class="stage-empty">Sin foto de resultado aún</div>
+            </div>
+          </div>
+
           <p class="hint-text" style="margin-top: 12px;">
-            Las cotizaciones guardadas aparecen en el historial para consulta desde la PC Admin y los teléfonos.
+            Las fotos elegidas se guardan junto con la cotización en el historial y puedes subirlas a la vitrina de clientes cuando quieras.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- 2. GARANTÍAS -->
+    <!-- APARTADO ADMINISTRADORES: 2. GARANTÍAS Y PDF -->
     <section id="tab-garantias" class="view-section">
-      <div class="surface-card">
-        <h2>Registro de Garantía</h2>
-        <div class="fields-grid">
-          <div class="input-group">
-            <label for="gar-folio">Folio / Nota</label>
-            <input id="gar-folio" type="text" placeholder="Ej. GAR-104" />
+      <div class="two-col">
+        <div class="surface-card">
+          <h2>Registro de Garantía y PDF</h2>
+          <div class="fields-grid">
+            <div class="input-group">
+              <label for="gar-folio">Folio / Nota</label>
+              <input id="gar-folio" type="text" placeholder="Ej. GAR-104" oninput="updateWarrantyPreview()" />
+            </div>
+            <div class="input-group">
+              <label for="gar-fecha">Fecha de emisión</label>
+              <input id="gar-fecha" type="date" oninput="updateWarrantyPreview()" onchange="updateWarrantyPreview()" />
+            </div>
+            <div class="input-group">
+              <label for="gar-cliente">Cliente / Vehículo</label>
+              <input id="gar-cliente" type="text" placeholder="Ej. Carlos — Nissan Versa 2021" oninput="updateWarrantyPreview()" />
+            </div>
+            <div class="input-group">
+              <label for="gar-telefono">Teléfono del cliente</label>
+              <input id="gar-telefono" type="text" placeholder="Ej. 627 000 0000" oninput="updateWarrantyPreview()" />
+            </div>
+            <div class="input-group">
+              <label for="gar-equipo">Equipo / Serie</label>
+              <input id="gar-equipo" type="text" placeholder="Modelo o número de serie" oninput="updateWarrantyPreview()" />
+            </div>
+            <div class="input-group">
+              <label for="gar-vigencia">Vigencia (días, meses o años)</label>
+              <input id="gar-vigencia" type="text" value="3 meses" placeholder="Ej. 3 meses, 90 días, 1 año" oninput="updateWarrantyPreview()" />
+            </div>
+            <div class="input-group span-all">
+              <label for="gar-condicion">Condiciones / Observaciones</label>
+              <textarea id="gar-condicion" rows="3" oninput="updateWarrantyPreview()">Cubre defectos de fabricación; no aplica por exceso de ganancia, distorsión/clip, quemadura de bobinas o humedad.</textarea>
+            </div>
           </div>
-          <div class="input-group">
-            <label for="gar-cliente">Cliente / Vehículo</label>
-            <input id="gar-cliente" type="text" placeholder="Nombre y vehículo" />
-          </div>
-          <div class="input-group">
-            <label for="gar-equipo">Equipo / Serie</label>
-            <input id="gar-equipo" type="text" placeholder="Modelo o número de serie" />
-          </div>
-          <div class="input-group">
-            <label for="gar-vigencia">Vigencia</label>
-            <input id="gar-vigencia" type="text" placeholder="Ej. 3 meses" />
-          </div>
-          <div class="input-group span-all">
-            <label for="gar-condicion">Condiciones / Observaciones</label>
-            <textarea id="gar-condicion" rows="2" placeholder="Aplica contra defecto de fabricación; no aplica por exceso de ganancia o humedad."></textarea>
+
+          <div class="action-row">
+            <button type="button" class="action-btn confirm" onclick="saveWarrantyRecord(false)">Guardar garantía</button>
+            <button type="button" class="action-btn pdf-btn" onclick="saveWarrantyRecord(true)">Guardar y Descargar PDF</button>
+            <button type="button" class="action-btn ghost" onclick="downloadCurrentWarrantyPdf()">Solo Descargar PDF</button>
+            <button type="button" class="action-btn ghost" onclick="clearWarrantyForm()">Limpiar campos</button>
           </div>
         </div>
 
-        <div class="action-row">
-          <button type="button" class="action-btn confirm" onclick="saveWarrantyRecord()">Guardar garantía</button>
-          <button type="button" class="action-btn ghost" onclick="clearWarrantyForm()">Limpiar campos</button>
+        <div class="surface-card">
+          <h2>Vista de Vigencia y PDF</h2>
+          <div class="quote-summary">
+            <div class="summary-row">
+              <span>Folio:</span>
+              <strong id="prev-folio">Sin folio</strong>
+            </div>
+            <div class="summary-row">
+              <span>Fecha de emisión:</span>
+              <strong id="prev-issued">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Válida hasta:</span>
+              <strong id="prev-expires" style="color: #86efac;">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Vigencia:</span>
+              <strong id="prev-term">3 meses</strong>
+            </div>
+            <div class="summary-row">
+              <span>Cliente / Vehículo:</span>
+              <strong id="prev-client">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Equipo / Serie:</span>
+              <strong id="prev-equip">—</strong>
+            </div>
+          </div>
+          <p class="hint-text" style="margin-top: 12px;">
+            Al descargar PDF se abre la hoja oficial de garantía con fecha de inicio, fecha límite de validez y condiciones para guardarla como PDF o imprimirla.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- 3. HISTORIAL -->
+    <!-- APARTADO ADMINISTRADORES: 3. HISTORIAL -->
     <section id="tab-historial" class="view-section">
       <div class="surface-card">
         <h2>Historial de Cotizaciones y Garantías</h2>
@@ -711,7 +1164,7 @@
                 <th>Fecha</th>
                 <th>Tipo</th>
                 <th>Cliente / Folio</th>
-                <th>Detalle</th>
+                <th>Detalle / Fotos / Validez</th>
                 <th>Monto / Vigencia</th>
                 <th>Usuario</th>
                 <th>Acción</th>
@@ -727,7 +1180,7 @@
       </div>
     </section>
 
-    <!-- 4. DISPOSITIVOS Y ADMINISTRACIÓN EXCLUSIVA DE TU PC -->
+    <!-- APARTADO ADMINISTRADORES: 4. DISPOSITIVOS -->
     <section id="tab-dispositivos" class="view-section">
       <div class="two-col">
         <div class="surface-card">
@@ -768,6 +1221,58 @@
         </div>
       </div>
     </section>
+
+    <!-- APARTADO ADMINISTRADORES: 5. PUBLICAR / GESTIONAR TRABAJOS DE LA VITRINA -->
+    <section id="tab-vitrina-admin" class="view-section">
+      <div class="two-col">
+        <div class="surface-card">
+          <h2>Publicar Trabajo para la Vista de Clientes</h2>
+          <div class="fields-grid">
+            <div class="input-group">
+              <label for="work-title">Título del trabajo</label>
+              <input id="work-title" type="text" placeholder="Ej. Cajón banquetero doble 12 + monoblock" />
+            </div>
+            <div class="input-group">
+              <label for="work-cat">Categoría</label>
+              <select id="work-cat">
+                <option value="Cajones Banqueteros">Cajones Banqueteros</option>
+                <option value="Audio y Amplificación">Audio y Amplificación</option>
+                <option value="Instalación y Cableado">Instalación y Cableado</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="work-vehicle">Vehículo / Proyecto</label>
+              <input id="work-vehicle" type="text" placeholder="Ej. Jetta / Versa / Pickup" />
+            </div>
+            <div class="input-group">
+              <label for="work-ref">Referencia de precio o etapa</label>
+              <input id="work-ref" type="text" placeholder="Ej. Cotización a medida" />
+            </div>
+            <div class="input-group span-all">
+              <label for="work-img">URL, ruta o imagen pegada (si queda vacío usa el logo)</label>
+              <input id="work-img" type="text" placeholder="./logosbs.jpeg o enlace de imagen" />
+            </div>
+            <div class="input-group span-all">
+              <label for="work-desc">Qué se hizo en este trabajo</label>
+              <textarea id="work-desc" rows="2" placeholder="Describe el montaje, equipos o acabado final..."></textarea>
+            </div>
+            <div class="input-group span-all">
+              <label for="work-process">Cómo se hizo (paso clave de armado o calibración)</label>
+              <textarea id="work-process" rows="2" placeholder="Ej. Se midió cajuela, se selló con silicón, se colocó fusible principal y se ajustó ganancia."></textarea>
+            </div>
+          </div>
+          <div class="action-row">
+            <button type="button" class="action-btn confirm" onclick="addShowcaseWork()">Publicar en Vitrina Cliente</button>
+            <button type="button" class="action-btn ghost" onclick="resetShowcaseDefaults()">Restaurar ejemplos base</button>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <h2>Trabajos Publicados</h2>
+          <div id="admin-works-list" class="concept-stack"></div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- FIREBASE / FIRESTORE -->
@@ -786,7 +1291,6 @@
       orderBy
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
     const firebaseConfig = {
       apiKey: "AIzaSyAWUU6Jjt-Pi2rsgyNVV3SEzaPeh8TbeTA",
       authDomain: "sonidos-banqueteros.firebaseapp.com",
@@ -856,10 +1360,43 @@
       session: "csb_session_v4",
       pins: "csb_pins_v4",
       devices: "csb_devices_v4",
-      records: "csb_records_v4"
+      records: "csb_records_v4",
+      works: "csb_works_v1"
     };
 
-    // PINs numéricos complejos (ocultos en la interfaz)
+    const DEFAULT_WORKS = [
+      {
+        id: "WRK-1",
+        title: "Cajón Banquetero a Medida + Agudos y Medios",
+        category: "Cajones Banqueteros",
+        vehicle: "Sedán / Cajuela optimizada",
+        refText: "Armado personalizado",
+        image: "./logosbs.jpeg",
+        desc: "Estructura diseñada para aprovechar el espacio disponible con acabado limpio y fijación firme.",
+        process: "Se toman medidas exactas, se arma con cortes precisos y sellado interno, y se calibran frecuencias sin saturar."
+      },
+      {
+        id: "WRK-2",
+        title: "Sistema de Amplificación y Distribución de Corriente",
+        category: "Audio y Amplificación",
+        vehicle: "Vehículo de uso diario",
+        refText: "Calibración profesional",
+        image: "./logosbs.jpeg",
+        desc: "Montaje de amplificadores con ventilación adecuada, conexiones firmes y respuesta clara en graves y voces.",
+        process: "Se balancean niveles de entrada, filtros paso bajo/alto y ganancia para evitar distorsión y proteger las bobinas."
+      },
+      {
+        id: "WRK-3",
+        title: "Cableado Calibre Grueso, Fusibles y Tierra Sólida",
+        category: "Instalación y Cableado",
+        vehicle: "Instalación limpia",
+        refText: "Seguridad eléctrica",
+        image: "./logosbs.jpeg",
+        desc: "Tendidos ordenados, terminales bien prensados y protección contra cortocircuitos o roces en chasis.",
+        process: "Se instala fusible cerca de batería, se raspa y sella punto de tierra y se rutea el cableado lejos de fuentes de ruido."
+      }
+    ];
+
     const DEFAULT_PINS = {
       Boche: "507394",
       Luis: "916482",
@@ -876,6 +1413,575 @@
 
     let selectedBoss = "Gabo";
     let quoteItems = [];
+    let selectedCategory = "Todos";
+    let stageImages = {
+      progress: "",
+      final: ""
+    };
+
+    function compressImageFile(file, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleStageFile(inputEl, stageKey) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFile(file);
+        stageImages[stageKey] = dataUrl;
+        const urlFieldId = stageKey === "progress" ? "cot-img-proceso-url" : "cot-img-final-url";
+        document.getElementById(urlFieldId).value = "";
+        updateStagePreview();
+      } catch (err) {
+        console.warn("Error leyendo imagen:", err);
+        alert("No se pudo cargar la imagen.");
+      }
+    }
+
+    function getCurrentStageImages() {
+      const progUrl = document.getElementById("cot-img-proceso-url").value.trim();
+      const finUrl = document.getElementById("cot-img-final-url").value.trim();
+      return {
+        progress: progUrl || stageImages.progress || "",
+        final: finUrl || stageImages.final || ""
+      };
+    }
+
+    function updateStagePreview() {
+      const imgs = getCurrentStageImages();
+      const pBox = document.getElementById("preview-progress-box");
+      const fBox = document.getElementById("preview-final-box");
+
+      pBox.innerHTML = imgs.progress
+        ? `<img src="${escapeHtml(imgs.progress)}" alt="Cómo se va realizando" onerror="this.outerHTML='<div class=\\'stage-empty\\'>Imagen no disponible</div>'" />`
+        : `<div class="stage-empty">Sin foto de proceso aún</div>`;
+
+      fBox.innerHTML = imgs.final
+        ? `<img src="${escapeHtml(imgs.final)}" alt="Cómo queda terminado" onerror="this.outerHTML='<div class=\\'stage-empty\\'>Imagen no disponible</div>'" />`
+        : `<div class="stage-empty">Sin foto de resultado aún</div>`;
+    }
+
+    function getWorks() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.works) || "null");
+        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_WORKS];
+      } catch {
+        return [...DEFAULT_WORKS];
+      }
+    }
+
+    function saveWorks(works) {
+      localStorage.setItem(STORAGE_KEYS.works, JSON.stringify(works));
+    }
+
+    async function syncWorkToCloud(work, removeId = null) {
+      if (!window.__CLOUD_DB__) return;
+      try {
+        const { db, doc, setDoc, deleteDoc, collection } = window.__CLOUD_DB__;
+        const colRef = collection(db, "showcase_works");
+        if (removeId) {
+          await deleteDoc(doc(colRef, removeId));
+        } else if (work) {
+          await setDoc(doc(colRef, work.id), work);
+        }
+      } catch (err) {
+        console.warn("Error sincronizando trabajo:", err);
+      }
+    }
+
+    function setShowcaseCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll("#showcase-filters .filter-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      renderShowcase();
+    }
+
+    function renderShowcase() {
+      const grid = document.getElementById("showcase-grid");
+      if (!grid) return;
+      const works = getWorks();
+      const filtered =
+        selectedCategory === "Todos" ? works : works.filter((w) => w.category === selectedCategory);
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="surface-card"><p class="hint-text">No hay trabajos publicados en esta categoría todavía.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (w) => `
+          <article class="work-card">
+            <div>
+              <div class="work-media">
+                <img
+                  src="${escapeHtml(w.image || LOGO_SRC)}"
+                  alt="${escapeHtml(w.title)}"
+                  onerror="this.onerror=null;this.src=FALLBACK_LOGO_SVG;"
+                />
+                <span class="work-cat-badge">${escapeHtml(w.category)}</span>
+              </div>
+              <div class="work-body">
+                <div class="work-title">${escapeHtml(w.title)}</div>
+                <div class="work-vehicle">${escapeHtml(w.vehicle || "Sonidos Banqueteros")}</div>
+                <p class="work-desc">${escapeHtml(w.desc)}</p>
+                <div class="work-process">
+                  <strong>Cómo se hizo:</strong> ${escapeHtml(w.process)}
+                </div>
+              </div>
+            </div>
+            <div class="work-footer">
+              <span class="work-price">${escapeHtml(w.refText || "Trabajo garantizado")}</span>
+              <button type="button" class="action-btn ghost mini" onclick="scrollToProcess()">Proceso</button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function renderAdminWorksList() {
+      const list = document.getElementById("admin-works-list");
+      if (!list) return;
+      const works = getWorks();
+
+      if (!works.length) {
+        list.innerHTML = `<p class="hint-text">Sin trabajos en la vitrina.</p>`;
+        return;
+      }
+
+      list.innerHTML = works
+        .map(
+          (w) => `
+          <div class="concept-card">
+            <div>
+              <strong>${escapeHtml(w.title)}</strong>
+              <div class="hint-text">${escapeHtml(w.category)} • ${escapeHtml(w.vehicle || "")}</div>
+            </div>
+            <button type="button" class="action-btn danger mini" onclick="deleteShowcaseWork('${w.id}')">Quitar</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    async function addShowcaseWork() {
+      if (!getSession()) {
+        alert("Inicia sesión como administrador para publicar trabajos.");
+        return;
+      }
+      const title = document.getElementById("work-title").value.trim();
+      const category = document.getElementById("work-cat").value;
+      const vehicle = document.getElementById("work-vehicle").value.trim() || "Proyecto Car Sound";
+      const refText = document.getElementById("work-ref").value.trim() || "Trabajo realizado";
+      const image = document.getElementById("work-img").value.trim() || LOGO_SRC;
+      const desc = document.getElementById("work-desc").value.trim();
+      const process = document.getElementById("work-process").value.trim();
+
+      if (!title || !desc || !process) {
+        alert("Completa al menos el título, qué se hizo y cómo se hizo.");
+        return;
+      }
+
+      const work = {
+        id: "WRK-" + Date.now(),
+        title,
+        category,
+        vehicle,
+        refText,
+        image,
+        desc,
+        process
+      };
+
+      const works = getWorks();
+      works.unshift(work);
+      saveWorks(works);
+      await syncWorkToCloud(work);
+
+      document.getElementById("work-title").value = "";
+      document.getElementById("work-vehicle").value = "";
+      document.getElementById("work-ref").value = "";
+      document.getElementById("work-img").value = "";
+      document.getElementById("work-desc").value = "";
+      document.getElementById("work-process").value = "";
+
+      renderShowcase();
+      renderAdminWorksList();
+      alert("Trabajo publicado en la vista de clientes.");
+    }
+
+    async function publishQuoteToShowcase(recordId) {
+      const rec = getRecords().find((r) => r.id === recordId);
+      if (!rec) return;
+      const imgs = rec.stageImages || {};
+      const chosenImg = imgs.final || imgs.progress || LOGO_SRC;
+      const work = {
+        id: "WRK-" + Date.now(),
+        title: `${rec.client} — ${rec.amountOrTerm}`,
+        category: "Audio y Amplificación",
+        vehicle: rec.client,
+        refText: `Cotización ${rec.amountOrTerm}`,
+        image: chosenImg,
+        desc: rec.detail || "Trabajo realizado en Sonidos Banqueteros.",
+        process: rec.detail || "Armado, conexión protegida y calibración del equipo."
+      };
+      const works = getWorks();
+      works.unshift(work);
+      saveWorks(works);
+      await syncWorkToCloud(work);
+      renderShowcase();
+      renderAdminWorksList();
+      alert("Trabajo enviado a la pestaña Trabajos (Clientes).");
+    }
+
+    async function deleteShowcaseWork(id) {
+      if (!getSession()) return;
+      const works = getWorks().filter((w) => w.id !== id);
+      saveWorks(works);
+      await syncWorkToCloud(null, id);
+      renderShowcase();
+      renderAdminWorksList();
+    }
+
+    function resetShowcaseDefaults() {
+      saveWorks([...DEFAULT_WORKS]);
+      renderShowcase();
+      renderAdminWorksList();
+    }
+
+    function scrollToProcess() {
+      const el = document.getElementById("how-we-work-card");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function openAuthModal() {
+      document.getElementById("auth-overlay").classList.remove("hidden");
+      const msg = document.getElementById("auth-msg");
+      msg.textContent = "";
+      msg.className = "feedback-text";
+      setTimeout(() => document.getElementById("pin-input").focus(), 50);
+    }
+
+    function closeAuthModal() {
+      document.getElementById("auth-overlay").classList.add("hidden");
+    }
+
+    function getTodayDateInputValue() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseDateFromInput(isoDateStr) {
+      if (!isoDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoDateStr)) {
+        return new Date();
+      }
+      const [y, m, d] = isoDateStr.split("-").map(Number);
+      return new Date(y, m - 1, d, 12, 0, 0);
+    }
+
+    function formatReadableDate(dateObj) {
+      return dateObj.toLocaleDateString("es-MX", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function computeExpirationDate(startDate, termText) {
+      const exp = new Date(startDate.getTime());
+      const clean = String(termText || "").trim().toLowerCase();
+      const match = clean.match(/(\d+)\s*(d[ií]a|dias|semana|semanas|mes|meses|a[nñ]o|años)?/);
+
+      if (!match) {
+        return {
+          expiresDate: null,
+          expiresLabel: clean ? `Según vigencia: ${termText}` : "Por definir"
+        };
+      }
+
+      const amount = parseInt(match[1], 10);
+      const unit = match[2] || "días";
+
+      if (unit.startsWith("a")) {
+        exp.setFullYear(exp.getFullYear() + amount);
+      } else if (unit.startsWith("mes")) {
+        exp.setMonth(exp.getMonth() + amount);
+      } else if (unit.startsWith("sem")) {
+        exp.setDate(exp.getDate() + amount * 7);
+      } else {
+        exp.setDate(exp.getDate() + amount);
+      }
+
+      return {
+        expiresDate: exp,
+        expiresLabel: formatReadableDate(exp)
+      };
+    }
+
+    function getWarrantyFormData() {
+      const session = getSession();
+      const rawDate = document.getElementById("gar-fecha").value || getTodayDateInputValue();
+      const issuedDate = parseDateFromInput(rawDate);
+      const term = document.getElementById("gar-vigencia").value.trim() || "3 meses";
+      const { expiresLabel } = computeExpirationDate(issuedDate, term);
+
+      return {
+        folio: document.getElementById("gar-folio").value.trim() || "SIN-FOLIO",
+        issuedDateIso: rawDate,
+        issuedDateLabel: formatReadableDate(issuedDate),
+        expiresLabel,
+        term,
+        client: document.getElementById("gar-cliente").value.trim() || "Cliente general",
+        phone: document.getElementById("gar-telefono").value.trim(),
+        equip: document.getElementById("gar-equipo").value.trim() || "Equipo de car audio",
+        cond:
+          document.getElementById("gar-condicion").value.trim() ||
+          "Cubre defectos de fabricación; no aplica por mal uso, exceso de ganancia o humedad.",
+        boss: session ? BOSS_LABELS[session.boss] : "Gabo"
+      };
+    }
+
+    function updateWarrantyPreview() {
+      const data = getWarrantyFormData();
+      document.getElementById("prev-folio").textContent = data.folio;
+      document.getElementById("prev-issued").textContent = data.issuedDateLabel;
+      document.getElementById("prev-expires").textContent = data.expiresLabel;
+      document.getElementById("prev-term").textContent = data.term;
+      document.getElementById("prev-client").textContent = data.client;
+      document.getElementById("prev-equip").textContent = data.equip;
+    }
+
+    function openWarrantyPdfWindow(wData) {
+      const logoUrl = new URL(LOGO_SRC, window.location.href).href;
+      const win = window.open("", "_blank", "width=820,height=920");
+      if (!win) {
+        alert("Permite las ventanas emergentes en tu navegador para generar y guardar el PDF.");
+        return;
+      }
+
+      const html = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Garantía ${escapeHtml(wData.folio)} — Sonidos Banqueteros</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+    body { background: #f3f6fb; color: #0f172a; padding: 28px; }
+    .sheet {
+      max-width: 740px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      border-radius: 14px;
+      padding: 28px 32px;
+    }
+    .doc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 2px solid #1d4ed8;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 14px; }
+    .brand-left img {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+    }
+    .brand-title { font-size: 1.35rem; font-weight: 800; color: #0f172a; }
+    .brand-sub { font-size: 0.88rem; color: #1d4ed8; font-weight: 600; margin-top: 2px; }
+    .folio-box { text-align: right; }
+    .folio-tag {
+      display: inline-block;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e40af;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .validity-banner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+    .val-item small { display: block; font-size: 0.75rem; color: #64748b; text-transform: uppercase; font-weight: 700; }
+    .val-item strong { display: block; font-size: 1rem; color: #0f172a; margin-top: 4px; }
+    .val-item.highlight strong { color: #15803d; }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .info-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .info-box small { display: block; font-size: 0.75rem; color: #64748b; font-weight: 700; text-transform: uppercase; }
+    .info-box p { font-size: 0.96rem; font-weight: 600; color: #0f172a; margin-top: 4px; }
+    .terms-box {
+      background: #f8fafc;
+      border-left: 4px solid #1d4ed8;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 28px;
+    }
+    .terms-box h3 { font-size: 0.92rem; text-transform: uppercase; color: #1e3a8a; margin-bottom: 6px; }
+    .terms-box p { font-size: 0.92rem; line-height: 1.45; color: #334155; }
+    .sign-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 28px;
+      text-align: center;
+    }
+    .sign-line { border-top: 1px solid #475569; padding-top: 8px; font-size: 0.85rem; color: #475569; }
+    .print-bar {
+      max-width: 740px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .print-btn {
+      background: #1d4ed8;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .print-bar { display: none; }
+      .sheet { border: none; border-radius: 0; max-width: 100%; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">Guardar como PDF / Imprimir</button>
+  </div>
+  <div class="sheet">
+    <div class="doc-head">
+      <div class="brand-left">
+        <img src="${escapeHtml(logoUrl)}" alt="Logo Sonidos Banqueteros" />
+        <div>
+          <div class="brand-title">Sonidos Banqueteros</div>
+          <div class="brand-sub">Comprobante y Póliza de Garantía • Car Sound</div>
+        </div>
+      </div>
+      <div class="folio-box">
+        <div class="folio-tag">Folio: ${escapeHtml(wData.folio)}</div>
+      </div>
+    </div>
+
+    <div class="validity-banner">
+      <div class="val-item">
+        <small>Fecha de emisión</small>
+        <strong>${escapeHtml(wData.issuedDateLabel)}</strong>
+      </div>
+      <div class="val-item">
+        <small>Vigencia</small>
+        <strong>${escapeHtml(wData.term)}</strong>
+      </div>
+      <div class="val-item highlight">
+        <small>Válida hasta</small>
+        <strong>${escapeHtml(wData.expiresLabel)}</strong>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <small>Cliente / Vehículo</small>
+        <p>${escapeHtml(wData.client)}</p>
+      </div>
+      <div class="info-box">
+        <small>Teléfono</small>
+        <p>${escapeHtml(wData.phone || "No registrado")}</p>
+      </div>
+      <div class="info-box">
+        <small>Equipo / Número de serie</small>
+        <p>${escapeHtml(wData.equip)}</p>
+      </div>
+      <div class="info-box">
+        <small>Registrado por</small>
+        <p>${escapeHtml(wData.boss)}</p>
+      </div>
+    </div>
+
+    <div class="terms-box">
+      <h3>Términos y condiciones de garantía</h3>
+      <p>${escapeHtml(wData.cond)}</p>
+    </div>
+
+    <div class="sign-row">
+      <div class="sign-line">Firma o conformidad del cliente</div>
+      <div class="sign-line">Sonidos Banqueteros (${escapeHtml(wData.boss)})</div>
+    </div>
+  </div>
+  <script>
+    window.addEventListener("load", () => {
+      setTimeout(() => { window.print(); }, 250);
+    });
+  <\/script>
+</body>
+</html>`;
+
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+    }
+
+    function downloadCurrentWarrantyPdf() {
+      const data = getWarrantyFormData();
+      openWarrantyPdfWindow(data);
+    }
+
+    function downloadSavedWarrantyPdf(recordId) {
+      const rec = getRecords().find((r) => r.id === recordId);
+      if (!rec || !rec.warrantyData) {
+        alert("Este registro no tiene datos detallados de garantía.");
+        return;
+      }
+      openWarrantyPdfWindow(rec.warrantyData);
+    }
 
     function getDeviceId() {
       let id = localStorage.getItem("csb_device_id");
@@ -1025,21 +2131,32 @@
       pinInput.value = "";
       document.getElementById("auth-overlay").classList.add("hidden");
       refreshUI();
+      switchTab("cotizador");
     }
 
     function logoutSession() {
       localStorage.removeItem(STORAGE_KEYS.session);
-      document.getElementById("auth-overlay").classList.remove("hidden");
       refreshUI();
+      switchTab("clientes");
     }
 
     function switchTab(tabName) {
+      const adminTabs = ["cotizador", "garantias", "historial", "dispositivos", "vitrina-admin"];
+      if (adminTabs.includes(tabName) && !getSession()) {
+        openAuthModal();
+        return;
+      }
+
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tab === tabName);
       });
       document.querySelectorAll(".view-section").forEach((sec) => {
         sec.classList.toggle("active", sec.id === "tab-" + tabName);
       });
+      if (tabName === "clientes") renderShowcase();
+      if (tabName === "vitrina-admin") renderAdminWorksList();
+      if (tabName === "cotizador") updateStagePreview();
+      if (tabName === "garantias") updateWarrantyPreview();
       if (tabName === "historial") renderHistory();
       if (tabName === "dispositivos") renderDevices();
     }
@@ -1107,13 +2224,19 @@
 
     function clearQuoteDraft() {
       quoteItems = [];
+      stageImages = { progress: "", final: "" };
       document.getElementById("cot-cliente").value = "";
       document.getElementById("cot-telefono").value = "";
       document.getElementById("cot-concepto").value = "";
       document.getElementById("cot-precio").value = "";
       document.getElementById("cot-cantidad").value = "1";
       document.getElementById("cot-instalacion").value = "0";
+      document.getElementById("cot-img-proceso-file").value = "";
+      document.getElementById("cot-img-final-file").value = "";
+      document.getElementById("cot-img-proceso-url").value = "";
+      document.getElementById("cot-img-final-url").value = "";
       document.getElementById("cot-notas").value = "";
+      updateStagePreview();
       renderQuoteSummary();
     }
 
@@ -1142,6 +2265,7 @@
       const install = parseFloat(document.getElementById("cot-instalacion").value) || 0;
       const subtotal = quoteItems.reduce((acc, item) => acc + item.price * item.qty, 0);
       const total = subtotal + install;
+      const imgs = getCurrentStageImages();
 
       if (total <= 0) {
         alert("Agrega al menos un concepto con precio o un monto de instalación.");
@@ -1160,53 +2284,62 @@
         detail: detailParts.join(" • ") || "Cotización de audio",
         amountOrTerm: "$" + total.toFixed(2),
         boss: BOSS_LABELS[session.boss],
-        deviceId: session.deviceId
+        deviceId: session.deviceId,
+        stageImages: imgs
       };
 
       await persistRecord(record);
       clearQuoteDraft();
       renderHistory();
-      alert("Cotización guardada correctamente.");
+      alert("Cotización guardada con sus fotos.");
     }
 
-    async function saveWarrantyRecord() {
+    async function saveWarrantyRecord(alsoDownloadPdf) {
       const session = getSession();
       if (!session) return;
 
-      const folio = document.getElementById("gar-folio").value.trim();
-      const client = document.getElementById("gar-cliente").value.trim();
-      const equip = document.getElementById("gar-equipo").value.trim();
-      const term = document.getElementById("gar-vigencia").value.trim() || "Por definir";
-      const cond = document.getElementById("gar-condicion").value.trim();
+      const clientRaw = document.getElementById("gar-cliente").value.trim();
+      const equipRaw = document.getElementById("gar-equipo").value.trim();
 
-      if (!client || !equip) {
+      if (!clientRaw || !equipRaw) {
         alert("Completa al menos Cliente / Vehículo y Equipo / Serie.");
         return;
       }
 
+      const wData = getWarrantyFormData();
+      const folioPrefix = document.getElementById("gar-folio").value.trim();
+
       const record = {
         id: "GAR-" + Date.now(),
-        date: new Date().toLocaleString("es-MX", { dateStyle: "short", timeStyle: "short" }),
+        date: wData.issuedDateLabel,
         type: "Garantía",
-        client: folio ? `${folio} — ${client}` : client,
-        detail: cond ? `${equip} (${cond})` : equip,
-        amountOrTerm: term,
-        boss: BOSS_LABELS[session.boss],
-        deviceId: session.deviceId
+        client: folioPrefix ? `${folioPrefix} — ${wData.client}` : wData.client,
+        detail: `${wData.equip} • Válida hasta: ${wData.expiresLabel}`,
+        amountOrTerm: wData.term,
+        boss: wData.boss,
+        deviceId: session.deviceId,
+        warrantyData: wData
       };
 
       await persistRecord(record);
-      clearWarrantyForm();
       renderHistory();
-      alert("Garantía registrada correctamente.");
+      if (alsoDownloadPdf) {
+        openWarrantyPdfWindow(wData);
+      } else {
+        alert(`Garantía guardada. Válida hasta: ${wData.expiresLabel}`);
+      }
     }
 
     function clearWarrantyForm() {
       document.getElementById("gar-folio").value = "";
+      document.getElementById("gar-fecha").value = getTodayDateInputValue();
       document.getElementById("gar-cliente").value = "";
+      document.getElementById("gar-telefono").value = "";
       document.getElementById("gar-equipo").value = "";
-      document.getElementById("gar-vigencia").value = "";
-      document.getElementById("gar-condicion").value = "";
+      document.getElementById("gar-vigencia").value = "3 meses";
+      document.getElementById("gar-condicion").value =
+        "Cubre defectos de fabricación; no aplica por exceso de ganancia, distorsión/clip, quemadura de bobinas o humedad.";
+      updateWarrantyPreview();
     }
 
     function renderHistory() {
@@ -1220,25 +2353,49 @@
       }
 
       tbody.innerHTML = records
-        .map(
-          (r) => `
+        .map((r) => {
+          const imgs = r.stageImages || {};
+          const hasThumbs = Boolean(imgs.progress || imgs.final);
+          const thumbsHtml = hasThumbs
+            ? `<div class="history-thumbs">
+                ${imgs.progress ? `<img src="${escapeHtml(imgs.progress)}" title="Cómo se va realizando" alt="Proceso" />` : ""}
+                ${imgs.final ? `<img src="${escapeHtml(imgs.final)}" title="Cómo queda terminado" alt="Resultado" />` : ""}
+              </div>`
+            : "";
+
+          return `
           <tr>
             <td>${escapeHtml(r.date)}</td>
             <td><strong>${escapeHtml(r.type)}</strong></td>
             <td>${escapeHtml(r.client)}</td>
-            <td>${escapeHtml(r.detail)}</td>
+            <td>
+              <div>${escapeHtml(r.detail)}</div>
+              ${thumbsHtml}
+            </td>
             <td><strong>${escapeHtml(r.amountOrTerm)}</strong></td>
             <td>${escapeHtml(r.boss)}</td>
             <td>
-              ${
-                admin
-                  ? `<button type="button" class="action-btn danger mini" onclick="deleteRecord('${r.id}')">Eliminar</button>`
-                  : `<span class="hint-text">Solo lectura</span>`
-              }
+              <div class="row-actions">
+                ${
+                  r.type === "Garantía" && r.warrantyData
+                    ? `<button type="button" class="action-btn pdf-btn mini" onclick="downloadSavedWarrantyPdf('${r.id}')">PDF</button>`
+                    : ""
+                }
+                ${
+                  r.type === "Cotización"
+                    ? `<button type="button" class="action-btn ghost mini" onclick="publishQuoteToShowcase('${r.id}')">A Vitrina</button>`
+                    : ""
+                }
+                ${
+                  admin
+                    ? `<button type="button" class="action-btn danger mini" onclick="deleteRecord('${r.id}')">Eliminar</button>`
+                    : ""
+                }
+              </div>
             </td>
           </tr>
-        `
-        )
+        `;
+        })
         .join("");
     }
 
@@ -1341,16 +2498,33 @@
 
     function refreshUI() {
       const session = getSession();
-      const userPill = document.getElementById("active-user-pill");
-      const adminPill = document.getElementById("admin-role-pill");
-      const adminNote = document.getElementById("admin-lock-note");
+      const isStaff = Boolean(session);
       const isAdmin = hasExclusiveAdmin();
 
-      if (session) {
-        const labelBoss = BOSS_LABELS[session.boss] || session.boss;
-        userPill.textContent = `Activo: ${labelBoss} • ${session.deviceId}`;
+      const modePill = document.getElementById("mode-pill");
+      const userPill = document.getElementById("active-user-pill");
+      const adminPill = document.getElementById("admin-role-pill");
+      const openAdminBtn = document.getElementById("open-admin-btn");
+      const logoutAdminBtn = document.getElementById("logout-admin-btn");
+      const adminNote = document.getElementById("admin-lock-note");
+
+      document.querySelectorAll(".admin-only-nav").forEach((btn) => {
+        btn.classList.toggle("hidden", !isStaff);
+      });
+
+      if (isStaff) {
+        modePill.textContent = "Modo: Administradores";
+        modePill.className = "chip chip-admin";
+        userPill.style.display = "inline-flex";
+        userPill.textContent = `Activo: ${BOSS_LABELS[session.boss] || session.boss} • ${session.deviceId}`;
+        openAdminBtn.style.display = "none";
+        logoutAdminBtn.style.display = "inline-flex";
       } else {
-        userPill.textContent = "Sin sesión activa";
+        modePill.textContent = "Modo: Vista Cliente";
+        modePill.className = "chip chip-client";
+        userPill.style.display = "none";
+        openAdminBtn.style.display = "inline-flex";
+        logoutAdminBtn.style.display = "none";
       }
 
       adminPill.style.display = isAdmin ? "inline-flex" : "none";
@@ -1360,6 +2534,10 @@
           : "Solo la computadora vinculada en PC Admin puede cambiar PINs, liberar cupos o borrar el historial.";
       }
 
+      renderShowcase();
+      renderAdminWorksList();
+      updateStagePreview();
+      updateWarrantyPreview();
       renderQuoteSummary();
       renderHistory();
       renderDevices();
@@ -1404,6 +2582,15 @@
         renderDevices();
         refreshUI();
       });
+
+      onSnapshot(collection(db, "showcase_works"), (snap) => {
+        if (!snap.empty) {
+          const cloudWorks = snap.docs.map((d) => d.data());
+          saveWorks(cloudWorks);
+          renderShowcase();
+          renderAdminWorksList();
+        }
+      });
     };
 
     document.getElementById("pin-input").addEventListener("input", (e) => {
@@ -1418,11 +2605,16 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       applyLogos();
-      const session = getSession();
-      if (session) {
-        document.getElementById("auth-overlay").classList.add("hidden");
+      const fechaEl = document.getElementById("gar-fecha");
+      if (fechaEl && !fechaEl.value) {
+        fechaEl.value = getTodayDateInputValue();
       }
       refreshUI();
+      if (getSession()) {
+        switchTab("cotizador");
+      } else {
+        switchTab("clientes");
+      }
     });
   </script>
 </body>
