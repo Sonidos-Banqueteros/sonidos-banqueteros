@@ -3,47 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Car Sound Sonidos Banqueteros — Cotizador y Garantías</title>
+  <title>Sonidos Banqueteros — Cotizador y Garantías</title>
   <style>
     :root {
-      --bg: #070b14;
-      --panel: #0e1626;
-      --panel-2: #142038;
-      --accent: #2563eb;
-      --accent-bright: #3b82f6;
-      --cyan: #06b6d4;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(59, 130, 246, 0.28);
-      --ok: #22c55e;
+      --bg-dark: #050811;
+      --bg-surface: #0b1220;
+      --bg-card: rgba(13, 22, 40, 0.88);
+      --bg-input: #111d34;
+      --blue-core: #1d4ed8;
+      --blue-glow: #3b82f6;
+      --cyan-neon: #00d2ff;
+      --text-main: #f1f5f9;
+      --text-dim: #94a3b8;
+      --line-soft: rgba(59, 130, 246, 0.22);
+      --line-strong: rgba(0, 210, 255, 0.45);
+      --success: #22c55e;
       --danger: #ef4444;
-      --warn: #f59e0b;
+      --warning: #f59e0b;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at top right, #112244, var(--bg) 60%);
-      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(29, 78, 216, 0.24), transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(0, 210, 255, 0.14), transparent 38%),
+        var(--bg-dark);
+      color: var(--text-main);
       min-height: 100vh;
       padding: 18px;
     }
 
-    .app {
-      max-width: 1120px;
+    .app-shell {
+      max-width: 1140px;
       margin: 0 auto;
     }
 
-    /* PANTALLA DE BLOQUEO / ACCESO */
+    /* MODAL DE ACCESO */
     #auth-overlay {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, #0f1e3a 0%, #050811 85%);
+      background:
+        radial-gradient(circle at 50% 20%, rgba(29, 78, 216, 0.28), rgba(5, 8, 17, 0.96) 72%);
+      backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -55,259 +62,415 @@
       display: none;
     }
 
-    .auth-card {
-      background: rgba(14, 22, 38, 0.96);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
+    .auth-panel {
       width: 100%;
-      max-width: 450px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--line-strong);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(29, 78, 216, 0.2);
       text-align: center;
     }
 
-    .auth-card h1 { font-size: 1.3rem; color: #fff; margin-bottom: 4px; }
-    .auth-card p.sub { font-size: 0.88rem; color: var(--cyan); margin-bottom: 18px; }
+    .auth-logo-wrap {
+      width: 116px;
+      height: 116px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--cyan-neon), var(--blue-core));
+      box-shadow: 0 0 24px rgba(0, 210, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
 
-    .boss-grid {
+    .auth-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #050811;
+    }
+
+    .auth-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #fff;
+    }
+
+    .auth-subtitle {
+      font-size: 0.86rem;
+      color: var(--cyan-neon);
+      margin: 4px 0 20px;
+    }
+
+    .profile-selector {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-bottom: 16px;
     }
 
-    .boss-btn {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 14px 8px;
-      border-radius: 10px;
-      cursor: pointer;
+    .profile-tile {
+      background: var(--bg-input);
+      border: 1px solid var(--line-soft);
+      color: var(--text-main);
+      padding: 13px 8px;
+      border-radius: 12px;
       font-weight: 700;
-      font-size: 0.95rem;
-      transition: 0.2s;
-    }
-    .boss-btn:hover, .boss-btn.selected {
-      background: var(--accent);
-      border-color: var(--accent-bright);
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .pin-input {
+    .profile-tile:hover {
+      border-color: var(--blue-glow);
+      transform: translateY(-1px);
+    }
+
+    .profile-tile.selected {
+      background: linear-gradient(135deg, var(--blue-core), #1e40af);
+      border-color: var(--cyan-neon);
+      box-shadow: 0 0 16px rgba(0, 210, 255, 0.25);
+      color: #fff;
+    }
+
+    .pin-box {
       width: 100%;
       text-align: center;
-      font-size: 1.3rem;
-      letter-spacing: 6px;
-      padding: 11px;
-      margin-bottom: 12px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
+      font-size: 1.35rem;
+      letter-spacing: 8px;
+      padding: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
       color: #fff;
-      border-radius: 10px;
+      margin-bottom: 14px;
+      outline: none;
     }
 
-    .auth-msg {
-      font-size: 0.85rem;
+    .pin-box:focus {
+      border-color: var(--cyan-neon);
+    }
+
+    .feedback-text {
       margin-top: 12px;
       min-height: 20px;
+      font-size: 0.84rem;
       color: #fca5a5;
     }
 
-    .auth-msg.ok {
+    .feedback-text.ok {
       color: #86efac;
     }
 
-    header {
-      background: linear-gradient(135deg, rgba(14, 22, 38, 0.96), rgba(20, 32, 56, 0.96));
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 22px;
+    /* ENCABEZADO PRINCIPAL */
+    .topbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      gap: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
-    .brand h1 { font-size: 1.35rem; letter-spacing: 0.4px; color: #fff; }
-    .brand p { font-size: 0.88rem; color: var(--cyan); margin-top: 2px; }
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
 
-    .badges-row {
+    .header-logo-frame {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--cyan-neon), var(--blue-core));
+      box-shadow: 0 0 18px rgba(0, 210, 255, 0.25);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .header-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #050811;
+    }
+
+    .brand-info h1 {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    .brand-info p {
+      font-size: 0.84rem;
+      color: var(--cyan-neon);
+      margin-top: 3px;
+    }
+
+    .status-strip {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
       margin-top: 8px;
     }
 
-    .user-pill {
+    .chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .chip-user {
       background: rgba(34, 197, 94, 0.14);
       border: 1px solid rgba(34, 197, 94, 0.35);
       color: #86efac;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
     }
 
-    .admin-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(59, 130, 246, 0.18);
-      border: 1px solid rgba(59, 130, 246, 0.45);
-      color: #93c5fd;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
+    .chip-admin {
+      background: rgba(0, 210, 255, 0.14);
+      border: 1px solid rgba(0, 210, 255, 0.4);
+      color: #7dd3fc;
     }
 
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab-btn {
-      background: var(--panel);
-      color: var(--muted);
-      border: 1px solid var(--border);
+    .chip-sync {
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: var(--text-dim);
+    }
+
+    /* NAVEGACIÓN */
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: var(--bg-input);
+      color: var(--text-dim);
+      border: 1px solid var(--line-soft);
       padding: 10px 15px;
-      border-radius: 10px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.88rem;
       cursor: pointer;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: 0.2s;
+      transition: all 0.2s ease;
     }
-    .tab-btn.active, .tab-btn:hover {
-      background: var(--accent);
+
+    .nav-btn:hover {
       color: #fff;
-      border-color: var(--accent-bright);
+      border-color: var(--blue-glow);
     }
 
-    .panel { display: none; }
-    .panel.active { display: block; }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--blue-core), var(--blue-glow));
+      color: #fff;
+      border-color: var(--cyan-neon);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
 
-    .grid-2 {
+    /* SECCIONES */
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .two-col {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.18fr 0.82fr;
       gap: 18px;
     }
-    @media (max-width: 860px) {
-      .grid-2 { grid-template-columns: 1fr; }
+
+    @media (max-width: 880px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .card {
-      background: rgba(14, 22, 38, 0.92);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
+    .surface-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
     }
 
-    .card h2 {
-      font-size: 1.08rem;
+    .surface-card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
       color: #fff;
-      margin-bottom: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .form-grid {
+    .fields-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
+
     @media (max-width: 600px) {
-      .form-grid { grid-template-columns: 1fr; }
+      .fields-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field.full { grid-column: 1 / -1; }
-    label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .input-group.span-all {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
 
     input, select, textarea {
-      background: var(--panel-2);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      color: var(--text);
+      background: var(--bg-input);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--text-main);
       padding: 10px 12px;
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 0.92rem;
       outline: none;
-    }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent-bright);
+      transition: border-color 0.2s ease;
     }
 
-    .btn {
-      background: var(--accent);
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--cyan-neon);
+    }
+
+    .action-btn {
+      background: linear-gradient(135deg, var(--blue-core), var(--blue-glow));
       color: #fff;
       border: none;
       padding: 11px 16px;
       border-radius: 10px;
       font-weight: 700;
+      font-size: 0.88rem;
       cursor: pointer;
-      font-size: 0.9rem;
-      transition: 0.2s;
-    }
-    .btn:hover { background: var(--accent-bright); }
-    .btn.secondary { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); }
-    .btn.secondary:hover { background: #1c2d4d; }
-    .btn.ok { background: #15803d; }
-    .btn.ok:hover { background: var(--ok); color: #052e16; }
-    .btn.danger { background: #b91c1c; }
-    .btn.danger:hover { background: var(--danger); }
-    .btn.sm { padding: 7px 11px; font-size: 0.8rem; }
-
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-
-    .summary-box {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 12px;
+      transition: 0.2s ease;
     }
 
-    .summary-line {
+    .action-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .action-btn.ghost {
+      background: var(--bg-input);
+      border: 1px solid var(--line-soft);
+      color: var(--text-main);
+    }
+
+    .action-btn.ghost:hover {
+      border-color: var(--blue-glow);
+    }
+
+    .action-btn.confirm {
+      background: linear-gradient(135deg, #15803d, #22c55e);
+      color: #041b0c;
+    }
+
+    .action-btn.danger {
+      background: linear-gradient(135deg, #b91c1c, #ef4444);
+      color: #fff;
+    }
+
+    .action-btn.mini {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* RESUMEN DE COTIZACIÓN */
+    .quote-summary {
+      background: var(--bg-input);
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .summary-row {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
       font-size: 0.92rem;
       color: #cbd5e1;
     }
 
-    .summary-total {
+    .summary-grand {
       display: flex;
       justify-content: space-between;
-      border-top: 1px solid rgba(148, 163, 184, 0.22);
-      padding-top: 10px;
-      margin-top: 6px;
-      font-size: 1.15rem;
+      align-items: baseline;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 1.2rem;
       font-weight: 800;
-      color: var(--cyan);
+      color: var(--cyan-neon);
     }
 
-    .items-list {
-      margin-top: 12px;
+    .concept-stack {
+      margin-top: 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .item-row {
+    .concept-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: rgba(20, 32, 56, 0.7);
+      background: rgba(17, 29, 52, 0.75);
       border: 1px solid rgba(148, 163, 184, 0.16);
       padding: 10px 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-size: 0.88rem;
     }
 
-    .device-card {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
+    /* DISPOSITIVOS */
+    .device-slot {
+      background: var(--bg-input);
+      border: 1px solid var(--line-soft);
       border-radius: 12px;
       padding: 14px;
       margin-bottom: 12px;
@@ -318,190 +481,227 @@
       gap: 10px;
     }
 
-    .status-badge {
+    .badge-state {
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
     }
-    .status-linked { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
-    .status-free { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
 
+    .badge-on {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .badge-off {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    /* TABLA HISTORIAL */
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.86rem;
     }
+
     th, td {
       text-align: left;
       padding: 10px 8px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
-    th { color: var(--cyan); font-weight: 700; }
 
-    .muted { color: var(--muted); font-size: 0.84rem; }
+    th {
+      color: var(--cyan-neon);
+      font-weight: 700;
+    }
+
+    .hint-text {
+      color: var(--text-dim);
+      font-size: 0.84rem;
+    }
   </style>
 </head>
 <body>
-  <!-- PANTALLA DE BLOQUEO / ACCESO -->
+  <!-- ACCESO POR PERFIL Y PIN (PINS OCULTOS EN PANTALLA) -->
   <div id="auth-overlay">
-    <div class="auth-card">
-      <h1>Car Sound Sonidos Banqueteros</h1>
-      <p class="sub">Selecciona tu perfil e ingresa tu PIN de acceso</p>
+    <div class="auth-panel">
+      <div class="auth-logo-wrap">
+        <img
+          id="auth-logo"
+          class="auth-logo-img"
+          alt="Logo Sonidos Banqueteros"
+        />
+      </div>
 
-      <div class="boss-grid">
-        <button type="button" class="boss-btn" data-boss="Papa" onclick="selectBoss('Papa')">Papá</button>
-        <button type="button" class="boss-btn" data-boss="Hermano" onclick="selectBoss('Hermano')">Hermano</button>
-        <button type="button" class="boss-btn selected" data-boss="Gabo" onclick="selectBoss('Gabo')">Gabo</button>
+      <div class="auth-title">Sonidos Banqueteros</div>
+      <div class="auth-subtitle">Acceso a Cotizador y Garantías</div>
+
+      <div class="profile-selector">
+        <button type="button" class="profile-tile" data-boss="Papa" onclick="selectBoss('Papa')">Papá</button>
+        <button type="button" class="profile-tile" data-boss="Hermano" onclick="selectBoss('Hermano')">Hermano</button>
+        <button type="button" class="profile-tile selected" data-boss="Gabo" onclick="selectBoss('Gabo')">Gabo</button>
       </div>
 
       <input
         type="password"
         id="pin-input"
-        class="pin-input"
+        class="pin-box"
         maxlength="6"
         placeholder="••••"
         onkeydown="if(event.key==='Enter') loginWithPin()"
       />
 
-      <button type="button" class="btn" style="width: 100%;" onclick="loginWithPin()">
-        Entrar y Vincular Dispositivo
+      <button type="button" class="action-btn" style="width: 100%;" onclick="loginWithPin()">
+        Entrar y Vincular Equipo
       </button>
 
-      <div id="auth-msg" class="auth-msg"></div>
+      <div id="auth-msg" class="feedback-text"></div>
     </div>
   </div>
 
-  <div class="app">
-    <header>
-      <div class="brand">
-        <h1>Car Sound Sonidos Banqueteros</h1>
-        <p>Cotizador, Garantías y Control de Equipos</p>
-        <div class="badges-row">
-          <span id="active-user-pill" class="user-pill">Sin sesión activa</span>
-          <span id="admin-role-pill" class="admin-pill" style="display: none;">Admin: Esta computadora</span>
-          <span id="sync-status-pill" class="muted">Modo local (listo para Firestore)</span>
+  <!-- APLICACIÓN PRINCIPAL -->
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-cluster">
+        <div class="header-logo-frame">
+          <img
+            id="header-logo"
+            class="header-logo-img"
+            alt="Logo Sonidos Banqueteros"
+          />
+        </div>
+        <div class="brand-info">
+          <h1>Sonidos Banqueteros</h1>
+          <p>Car Sound • Cotizador, Garantías y Control</p>
+          <div class="status-strip">
+            <span id="active-user-pill" class="chip chip-user">Sin sesión activa</span>
+            <span id="admin-role-pill" class="chip chip-admin" style="display: none;">Admin: Esta computadora</span>
+            <span id="sync-status-pill" class="chip chip-sync">Modo local (listo para Firestore)</span>
+          </div>
         </div>
       </div>
 
-      <div class="tabs">
-        <button type="button" class="tab-btn active" data-tab="cotizador" onclick="switchTab('cotizador')">1. Cotizador</button>
-        <button type="button" class="tab-btn" data-tab="garantias" onclick="switchTab('garantias')">2. Garantías</button>
-        <button type="button" class="tab-btn" data-tab="historial" onclick="switchTab('historial')">3. Historial</button>
-        <button type="button" class="tab-btn" data-tab="dispositivos" onclick="switchTab('dispositivos')">4. 3 Dispositivos</button>
-        <button type="button" class="btn secondary sm" onclick="logoutSession()">Cambiar perfil</button>
-      </div>
+      <nav class="nav-group">
+        <button type="button" class="nav-btn active" data-tab="cotizador" onclick="switchTab('cotizador')">1. Cotizador</button>
+        <button type="button" class="nav-btn" data-tab="garantias" onclick="switchTab('garantias')">2. Garantías</button>
+        <button type="button" class="nav-btn" data-tab="historial" onclick="switchTab('historial')">3. Historial</button>
+        <button type="button" class="nav-btn" data-tab="dispositivos" onclick="switchTab('dispositivos')">4. 3 Dispositivos</button>
+        <button type="button" class="action-btn ghost mini" onclick="logoutSession()">Cambiar perfil</button>
+      </nav>
     </header>
 
     <!-- 1. COTIZADOR -->
-    <section id="tab-cotizador" class="panel active">
-      <div class="grid-2">
-        <div class="card">
+    <section id="tab-cotizador" class="view-section active">
+      <div class="two-col">
+        <div class="surface-card">
           <h2>Nueva Cotización</h2>
-          <div class="form-grid">
-            <div class="field">
+          <div class="fields-grid">
+            <div class="input-group">
               <label for="cot-cliente">Cliente / Vehículo</label>
               <input id="cot-cliente" type="text" placeholder="Ej. Carlos — Nissan Versa 2021" />
             </div>
-            <div class="field">
+            <div class="input-group">
               <label for="cot-telefono">Teléfono del cliente</label>
               <input id="cot-telefono" type="text" placeholder="Ej. 627 000 0000" />
             </div>
-            <div class="field">
+            <div class="input-group">
               <label for="cot-concepto">Equipo o servicio</label>
               <input id="cot-concepto" type="text" placeholder="Ej. Cajón banquetero 2x12 + amplificador" />
             </div>
-            <div class="field">
+            <div class="input-group">
               <label for="cot-precio">Precio unitario ($)</label>
               <input id="cot-precio" type="number" min="0" step="10" placeholder="0" />
             </div>
-            <div class="field">
+            <div class="input-group">
               <label for="cot-cantidad">Cantidad</label>
               <input id="cot-cantidad" type="number" min="1" value="1" />
             </div>
-            <div class="field">
+            <div class="input-group">
               <label for="cot-instalacion">Instalación / Cableado ($)</label>
               <input id="cot-instalacion" type="number" min="0" step="10" value="0" />
             </div>
-            <div class="field full">
+            <div class="input-group span-all">
               <label for="cot-notas">Notas adicionales</label>
-              <textarea id="cot-notas" rows="2" placeholder="Detalles del proyecto, calibración, tiempos..."></textarea>
+              <textarea id="cot-notas" rows="2" placeholder="Detalles del montaje, calibración, tiempos..."></textarea>
             </div>
           </div>
 
-          <div class="btn-row">
-            <button type="button" class="btn" onclick="addQuoteItem()">Agregar concepto</button>
-            <button type="button" class="btn ok" onclick="saveQuoteRecord()">Guardar cotización</button>
-            <button type="button" class="btn secondary" onclick="clearQuoteDraft()">Limpiar</button>
+          <div class="action-row">
+            <button type="button" class="action-btn" onclick="addQuoteItem()">Agregar concepto</button>
+            <button type="button" class="action-btn confirm" onclick="saveQuoteRecord()">Guardar cotización</button>
+            <button type="button" class="action-btn ghost" onclick="clearQuoteDraft()">Limpiar</button>
           </div>
 
-          <div id="quote-items-list" class="items-list"></div>
+          <div id="quote-items-list" class="concept-stack"></div>
         </div>
 
-        <div class="card">
-          <h2>Resumen de Cotización</h2>
-          <div class="summary-box">
-            <div class="summary-line">
+        <div class="surface-card">
+          <h2>Resumen</h2>
+          <div class="quote-summary">
+            <div class="summary-row">
               <span>Atiende:</span>
               <strong id="sum-boss">—</strong>
             </div>
-            <div class="summary-line">
+            <div class="summary-row">
               <span>Subtotal equipos:</span>
               <strong id="sum-subtotal">$0.00</strong>
             </div>
-            <div class="summary-line">
+            <div class="summary-row">
               <span>Instalación / Cableado:</span>
               <strong id="sum-install">$0.00</strong>
             </div>
-            <div class="summary-total">
+            <div class="summary-grand">
               <span>Total estimado:</span>
               <span id="sum-total">$0.00</span>
             </div>
           </div>
-          <p class="muted" style="margin-top: 10px;">
-            Los registros guardados quedan disponibles en el historial para revisión desde esta computadora de administración y los teléfonos vinculados.
+          <p class="hint-text" style="margin-top: 12px;">
+            Las cotizaciones guardadas aparecen en el historial para consulta desde esta computadora de administración y los 3 teléfonos.
           </p>
         </div>
       </div>
     </section>
 
     <!-- 2. GARANTÍAS -->
-    <section id="tab-garantias" class="panel">
-      <div class="card">
+    <section id="tab-garantias" class="view-section">
+      <div class="surface-card">
         <h2>Registro de Garantía</h2>
-        <div class="form-grid">
-          <div class="field">
+        <div class="fields-grid">
+          <div class="input-group">
             <label for="gar-folio">Folio / Nota</label>
             <input id="gar-folio" type="text" placeholder="Ej. GAR-104" />
           </div>
-          <div class="field">
+          <div class="input-group">
             <label for="gar-cliente">Cliente / Vehículo</label>
-            <input id="gar-cliente" type="text" placeholder="Nombre y auto" />
+            <input id="gar-cliente" type="text" placeholder="Nombre y vehículo" />
           </div>
-          <div class="field">
+          <div class="input-group">
             <label for="gar-equipo">Equipo / Serie</label>
             <input id="gar-equipo" type="text" placeholder="Modelo o número de serie" />
           </div>
-          <div class="field">
-            <label for="gar-vigencia">Vigencia (días o meses)</label>
+          <div class="input-group">
+            <label for="gar-vigencia">Vigencia</label>
             <input id="gar-vigencia" type="text" placeholder="Ej. 3 meses" />
           </div>
-          <div class="field full">
+          <div class="input-group span-all">
             <label for="gar-condicion">Condiciones / Observaciones</label>
             <textarea id="gar-condicion" rows="2" placeholder="Aplica contra defecto de fabricación; no aplica por exceso de ganancia o humedad."></textarea>
           </div>
         </div>
 
-        <div class="btn-row">
-          <button type="button" class="btn ok" onclick="saveWarrantyRecord()">Guardar garantía</button>
-          <button type="button" class="btn secondary" onclick="clearWarrantyForm()">Limpiar campos</button>
+        <div class="action-row">
+          <button type="button" class="action-btn confirm" onclick="saveWarrantyRecord()">Guardar garantía</button>
+          <button type="button" class="action-btn ghost" onclick="clearWarrantyForm()">Limpiar campos</button>
         </div>
       </div>
     </section>
 
     <!-- 3. HISTORIAL -->
-    <section id="tab-historial" class="panel">
-      <div class="card">
+    <section id="tab-historial" class="view-section">
+      <div class="surface-card">
         <h2>Historial de Cotizaciones y Garantías</h2>
         <div style="overflow-x: auto;">
           <table>
@@ -513,12 +713,12 @@
                 <th>Detalle</th>
                 <th>Monto / Vigencia</th>
                 <th>Jefe</th>
-                <th id="admin-col-header">Acción</th>
+                <th>Acción</th>
               </tr>
             </thead>
             <tbody id="history-tbody">
               <tr>
-                <td colspan="7" class="muted">Sin registros todavía.</td>
+                <td colspan="7" class="hint-text">Sin registros todavía.</td>
               </tr>
             </tbody>
           </table>
@@ -527,24 +727,24 @@
     </section>
 
     <!-- 4. 3 DISPOSITIVOS Y ADMINISTRACIÓN -->
-    <section id="tab-dispositivos" class="panel">
-      <div class="grid-2">
-        <div class="card">
+    <section id="tab-dispositivos" class="view-section">
+      <div class="two-col">
+        <div class="surface-card">
           <h2>Estado de los 3 Dispositivos</h2>
-          <p class="muted" style="margin-bottom: 12px;">
-            Cada perfil (Papá, Hermano, Gabo) puede vincular su teléfono. Esta computadora queda identificada como equipo de administración.
+          <p class="hint-text" style="margin-bottom: 12px;">
+            Perfiles habilitados: <strong>Papá</strong>, <strong>Hermano</strong> y <strong>Gabo</strong>. Esta computadora queda configurada como equipo de administración.
           </p>
           <div id="devices-container"></div>
         </div>
 
-        <div class="card">
+        <div class="surface-card">
           <h2>Panel de Administración (Esta Computadora)</h2>
-          <p class="muted" style="margin-bottom: 12px;">
-            Desde este equipo o con el perfil <strong>Gabo</strong> puedes administrar PINs, liberar cupos de dispositivos y limpiar datos de prueba.
+          <p class="hint-text" style="margin-bottom: 12px;">
+            Desde este equipo puedes actualizar PINs, liberar cupos vinculados y administrar registros.
           </p>
 
-          <div class="form-grid">
-            <div class="field">
+          <div class="fields-grid">
+            <div class="input-group">
               <label for="admin-target-boss">Perfil a ajustar</label>
               <select id="admin-target-boss">
                 <option value="Papa">Papá</option>
@@ -552,24 +752,24 @@
                 <option value="Gabo">Gabo</option>
               </select>
             </div>
-            <div class="field">
-              <label for="admin-new-pin">Nuevo PIN (4 dígitos)</label>
-              <input id="admin-new-pin" type="text" maxlength="6" placeholder="Ej. 1111" />
+            <div class="input-group">
+              <label for="admin-new-pin">Nuevo PIN (4 a 6 dígitos)</label>
+              <input id="admin-new-pin" type="text" maxlength="6" placeholder="••••" />
             </div>
           </div>
 
-          <div class="btn-row">
-            <button type="button" class="btn" onclick="updateBossPin()">Actualizar PIN</button>
-            <button type="button" class="btn secondary" onclick="markThisPcAsAdmin()">Marcar esta PC como Admin</button>
-            <button type="button" class="btn danger" onclick="clearAllHistory()">Borrar historial</button>
+          <div class="action-row">
+            <button type="button" class="action-btn" onclick="updateBossPin()">Actualizar PIN</button>
+            <button type="button" class="action-btn ghost" onclick="markThisPcAsAdmin()">Marcar esta PC como Admin</button>
+            <button type="button" class="action-btn danger" onclick="clearAllHistory()">Borrar historial</button>
           </div>
-          <div id="admin-feedback" class="auth-msg" style="text-align: left;"></div>
+          <div id="admin-feedback" class="feedback-text" style="text-align: left;"></div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- SDK de Firebase (opcional: pega tu firebaseConfig abajo para sincronizar en la nube) -->
+  <!-- FIREBASE / FIRESTORE OPCIONAL -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -585,7 +785,6 @@
       orderBy
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // Pega aquí tu configuración real de Firebase cuando quieras activar sincronización en vivo:
     const firebaseConfig = {
       apiKey: "",
       authDomain: "",
@@ -625,6 +824,32 @@
   </script>
 
   <script>
+    // Sube tu imagen del logo al repositorio y pon aquí su nombre exacto (ej. "./logo-banqueteros.jpg")
+    const LOGO_SRC = "./logo-banqueteros.png";
+
+    const FALLBACK_LOGO_SVG =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <rect width="120" height="120" rx="60" fill="#070b14"/>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#00d2ff" stroke-width="4"/>
+          <text x="60" y="54" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="16">SONIDOS</text>
+          <text x="60" y="74" text-anchor="middle" fill="#00d2ff" font-family="Arial, sans-serif" font-weight="900" font-size="13">BANQUETEROS</text>
+        </svg>`
+      );
+
+    function applyLogos() {
+      ["auth-logo", "header-logo"].forEach((id) => {
+        const img = document.getElementById(id);
+        if (!img) return;
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = FALLBACK_LOGO_SVG;
+        };
+        img.src = LOGO_SRC;
+      });
+    }
+
     const STORAGE_KEYS = {
       session: "csb_session_v1",
       pins: "csb_pins_v1",
@@ -714,12 +939,12 @@
 
     function selectBoss(boss) {
       selectedBoss = boss;
-      document.querySelectorAll(".boss-btn").forEach((btn) => {
+      document.querySelectorAll(".profile-tile").forEach((btn) => {
         btn.classList.toggle("selected", btn.dataset.boss === boss);
       });
       const msg = document.getElementById("auth-msg");
       msg.textContent = "";
-      msg.className = "auth-msg";
+      msg.className = "feedback-text";
       document.getElementById("pin-input").focus();
     }
 
@@ -731,7 +956,7 @@
 
       if (enteredPin !== String(pins[selectedBoss])) {
         msg.textContent = "PIN incorrecto para " + BOSS_LABELS[selectedBoss] + ".";
-        msg.className = "auth-msg";
+        msg.className = "feedback-text";
         return;
       }
 
@@ -741,7 +966,7 @@
 
       if (existing && existing.deviceId !== myDeviceId && !isDesktopBrowser()) {
         msg.textContent = "Este perfil ya está vinculado a otro equipo (" + existing.deviceId + ").";
-        msg.className = "auth-msg";
+        msg.className = "feedback-text";
         return;
       }
 
@@ -784,11 +1009,11 @@
     }
 
     function switchTab(tabName) {
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tab === tabName);
       });
-      document.querySelectorAll(".panel").forEach((panel) => {
-        panel.classList.toggle("active", panel.id === "tab-" + tabName);
+      document.querySelectorAll(".view-section").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === "tab-" + tabName);
       });
       if (tabName === "historial") renderHistory();
       if (tabName === "dispositivos") renderDevices();
@@ -840,14 +1065,14 @@
       list.innerHTML = quoteItems
         .map(
           (item, i) => `
-          <div class="item-row">
+          <div class="concept-card">
             <div>
               <strong>${escapeHtml(item.concept)}</strong>
-              <div class="muted">${item.qty} x $${item.price.toFixed(2)}</div>
+              <div class="hint-text">${item.qty} x $${item.price.toFixed(2)}</div>
             </div>
             <div>
               <strong>$${(item.qty * item.price).toFixed(2)}</strong>
-              <button type="button" class="btn danger sm" style="margin-left: 8px;" onclick="removeQuoteItem(${i})">X</button>
+              <button type="button" class="action-btn danger mini" style="margin-left: 8px;" onclick="removeQuoteItem(${i})">X</button>
             </div>
           </div>
         `
@@ -965,7 +1190,7 @@
       const admin = hasAdminPrivileges();
 
       if (!records.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="muted">Sin registros todavía.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="hint-text">Sin registros todavía.</td></tr>`;
         return;
       }
 
@@ -982,8 +1207,8 @@
             <td>
               ${
                 admin
-                  ? `<button type="button" class="btn danger sm" onclick="deleteRecord('${r.id}')">Eliminar</button>`
-                  : `<span class="muted">Solo lectura</span>`
+                  ? `<button type="button" class="action-btn danger mini" onclick="deleteRecord('${r.id}')">Eliminar</button>`
+                  : `<span class="hint-text">Solo lectura</span>`
               }
             </td>
           </tr>
@@ -1012,7 +1237,7 @@
       renderHistory();
       const fb = document.getElementById("admin-feedback");
       fb.textContent = "Historial limpiado.";
-      fb.className = "auth-msg ok";
+      fb.className = "feedback-text ok";
     }
 
     function renderDevices() {
@@ -1026,18 +1251,18 @@
           const info = devices[boss];
           const isLinked = Boolean(info && info.deviceId);
           return `
-            <div class="device-card">
+            <div class="device-slot">
               <div>
                 <strong>${BOSS_LABELS[boss]}</strong>
-                <div class="muted">${isLinked ? escapeHtml(info.label) : "Sin teléfono/equipo vinculado"}</div>
+                <div class="hint-text">${isLinked ? escapeHtml(info.label) : "Sin equipo vinculado"}</div>
               </div>
               <div style="display: flex; align-items: center; gap: 8px;">
-                <span class="status-badge ${isLinked ? "status-linked" : "status-free"}">
+                <span class="badge-state ${isLinked ? "badge-on" : "badge-off"}">
                   ${isLinked ? "Vinculado" : "Disponible"}
                 </span>
                 ${
                   isLinked && admin
-                    ? `<button type="button" class="btn secondary sm" onclick="releaseDeviceSlot('${boss}')">Liberar Cupo</button>`
+                    ? `<button type="button" class="action-btn ghost mini" onclick="releaseDeviceSlot('${boss}')">Liberar Cupo</button>`
                     : ""
                 }
               </div>
@@ -1058,7 +1283,7 @@
       renderDevices();
       const fb = document.getElementById("admin-feedback");
       fb.textContent = "Cupo liberado para " + BOSS_LABELS[boss] + ".";
-      fb.className = "auth-msg ok";
+      fb.className = "feedback-text ok";
     }
 
     function updateBossPin() {
@@ -1072,7 +1297,7 @@
 
       if (!/^\d{4,6}$/.test(newPin)) {
         fb.textContent = "Ingresa un PIN numérico de 4 a 6 dígitos.";
-        fb.className = "auth-msg";
+        fb.className = "feedback-text";
         return;
       }
 
@@ -1081,14 +1306,14 @@
       savePins(pins);
       document.getElementById("admin-new-pin").value = "";
       fb.textContent = "PIN actualizado para " + BOSS_LABELS[target] + ".";
-      fb.className = "auth-msg ok";
+      fb.className = "feedback-text ok";
     }
 
     function markThisPcAsAdmin() {
       localStorage.setItem(STORAGE_KEYS.adminPc, "true");
       const fb = document.getElementById("admin-feedback");
       fb.textContent = "Esta computadora quedó configurada como equipo de administración.";
-      fb.className = "auth-msg ok";
+      fb.className = "feedback-text ok";
       refreshUI();
     }
 
@@ -1133,6 +1358,7 @@
     document.getElementById("cot-instalacion").addEventListener("input", renderQuoteSummary);
 
     window.addEventListener("DOMContentLoaded", () => {
+      applyLogos();
       if (isDesktopBrowser()) {
         localStorage.setItem(STORAGE_KEYS.adminPc, "true");
       }
