@@ -359,7 +359,7 @@
       display: flex;
     }
 
-    /* VITRINA CLIENTE */
+    /* VITRINA CLIENTE Y TRABAJOS ADMINS */
     .hero-showcase {
       background: linear-gradient(135deg, rgba(29, 78, 216, 0.22), rgba(13, 22, 40, 0.94));
       border: 1px solid var(--line-strong);
@@ -519,6 +519,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       border-top: 1px solid rgba(148, 163, 184, 0.12);
     }
@@ -982,6 +983,9 @@
           Trabajos (Clientes)
         </button>
 
+        <button type="button" class="nav-btn admin-only-nav hidden" data-tab="trabajos-admin" onclick="switchTab('trabajos-admin')">
+          Trabajos (Admins)
+        </button>
         <button type="button" class="nav-btn admin-only-nav hidden" data-tab="cotizador" onclick="switchTab('cotizador')">
           Cotizador
         </button>
@@ -1056,6 +1060,30 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- APARTADO ADMINISTRADORES: TRABAJOS (ADMINS) PARA MODIFICAR O ELIMINAR PUBLICADOS -->
+    <section id="tab-trabajos-admin" class="view-section">
+      <div class="hero-showcase">
+        <div>
+          <h2>Trabajos Publicados — Panel de Admins</h2>
+          <p>
+            Aquí puedes revisar cómo se ven los trabajos en la vista de clientes y <strong>modificarlos</strong> o <strong>eliminarlos</strong> al instante.
+          </p>
+        </div>
+        <button type="button" class="action-btn confirm" onclick="switchTab('vitrina-admin')">
+          + Publicar nuevo trabajo
+        </button>
+      </div>
+
+      <div class="filter-bar" id="admin-showcase-filters">
+        <button type="button" class="filter-pill active" data-cat="Todos" onclick="setAdminShowcaseCategory('Todos')">Todos los trabajos</button>
+        <button type="button" class="filter-pill" data-cat="Cajones Banqueteros" onclick="setAdminShowcaseCategory('Cajones Banqueteros')">Cajones Banqueteros</button>
+        <button type="button" class="filter-pill" data-cat="Audio y Amplificación" onclick="setAdminShowcaseCategory('Audio y Amplificación')">Audio y Amplificación</button>
+        <button type="button" class="filter-pill" data-cat="Instalación y Cableado" onclick="setAdminShowcaseCategory('Instalación y Cableado')">Instalación y Cableado</button>
+      </div>
+
+      <div id="admin-showcase-grid" class="showcase-grid"></div>
     </section>
 
     <!-- APARTADO ADMINISTRADORES: 1. COTIZADOR CON FOTOS DE PROCESO Y RESULTADO -->
@@ -1529,6 +1557,7 @@
     let selectedBoss = "Gabo";
     let quoteItems = [];
     let selectedCategory = "Todos";
+    let selectedAdminCategory = "Todos";
     let stageImages = {
       progress: "",
       final: ""
@@ -1632,7 +1661,7 @@
     function getWorks() {
       try {
         const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.works) || "null");
-        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_WORKS];
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_WORKS];
       } catch {
         return [...DEFAULT_WORKS];
       }
@@ -1663,6 +1692,14 @@
         btn.classList.toggle("active", btn.dataset.cat === cat);
       });
       renderShowcase();
+    }
+
+    function setAdminShowcaseCategory(cat) {
+      selectedAdminCategory = cat;
+      document.querySelectorAll("#admin-showcase-filters .filter-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      renderAdminShowcaseGrid();
     }
 
     function renderShowcase() {
@@ -1702,6 +1739,55 @@
             <div class="work-footer">
               <span class="work-price">${escapeHtml(w.refText || "Trabajo garantizado")}</span>
               <button type="button" class="action-btn ghost mini" onclick="scrollToProcess()">Proceso</button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function renderAdminShowcaseGrid() {
+      const grid = document.getElementById("admin-showcase-grid");
+      if (!grid) return;
+      const works = getWorks();
+      const filtered =
+        selectedAdminCategory === "Todos"
+          ? works
+          : works.filter((w) => w.category === selectedAdminCategory);
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="surface-card"><p class="hint-text">No hay trabajos publicados en esta categoría.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (w) => `
+          <article class="work-card">
+            <div>
+              <div class="work-media">
+                <img
+                  src="${escapeHtml(w.image || LOGO_SRC)}"
+                  alt="${escapeHtml(w.title)}"
+                  onerror="this.onerror=null;this.src=FALLBACK_LOGO_SVG;"
+                />
+                <span class="work-cat-badge">${escapeHtml(w.category)}</span>
+              </div>
+              <div class="work-body">
+                <div class="work-title">${escapeHtml(w.title)}</div>
+                <div class="work-vehicle">${escapeHtml(w.vehicle || "Sonidos Banqueteros")}</div>
+                <p class="work-desc">${escapeHtml(w.desc)}</p>
+                <div class="work-process">
+                  <strong>Cómo se hizo:</strong> ${escapeHtml(w.process)}
+                </div>
+              </div>
+            </div>
+            <div class="work-footer">
+              <span class="work-price">${escapeHtml(w.refText || "Trabajo garantizado")}</span>
+              <div class="row-actions">
+                <button type="button" class="action-btn warn mini" onclick="startEditShowcaseWork('${w.id}')">Editar</button>
+                <button type="button" class="action-btn danger mini" onclick="deleteShowcaseWork('${w.id}')">Eliminar</button>
+              </div>
             </div>
           </article>
         `
@@ -1786,7 +1872,7 @@
             </div>
             <div class="row-actions">
               <button type="button" class="action-btn warn mini" onclick="startEditShowcaseWork('${w.id}')">Editar</button>
-              <button type="button" class="action-btn danger mini" onclick="deleteShowcaseWork('${w.id}')">Quitar</button>
+              <button type="button" class="action-btn danger mini" onclick="deleteShowcaseWork('${w.id}')">Eliminar</button>
             </div>
           </div>
         `
@@ -1836,6 +1922,7 @@
         await syncWorkToCloud(updatedWork);
         cancelWorkEdit();
         renderShowcase();
+        renderAdminShowcaseGrid();
         renderAdminWorksList();
         alert("Trabajo actualizado en la vitrina.");
         return;
@@ -1858,6 +1945,7 @@
 
       cancelWorkEdit();
       renderShowcase();
+      renderAdminShowcaseGrid();
       renderAdminWorksList();
       alert("Trabajo publicado en la vista de clientes.");
     }
@@ -1882,8 +1970,9 @@
       saveWorks(works);
       await syncWorkToCloud(work);
       renderShowcase();
+      renderAdminShowcaseGrid();
       renderAdminWorksList();
-      alert("Trabajo enviado a la pestaña Trabajos (Clientes).");
+      alert("Trabajo enviado a la vitrina (Trabajos Clientes y Trabajos Admins).");
     }
 
     async function deleteShowcaseWork(id) {
@@ -1895,6 +1984,7 @@
       saveWorks(works);
       await syncWorkToCloud(null, id);
       renderShowcase();
+      renderAdminShowcaseGrid();
       renderAdminWorksList();
     }
 
@@ -1902,6 +1992,7 @@
       cancelWorkEdit();
       saveWorks([...DEFAULT_WORKS]);
       renderShowcase();
+      renderAdminShowcaseGrid();
       renderAdminWorksList();
     }
 
@@ -2367,7 +2458,7 @@
       pinInput.value = "";
       document.getElementById("auth-overlay").classList.add("hidden");
       refreshUI();
-      switchTab("cotizador");
+      switchTab("trabajos-admin");
     }
 
     function logoutSession() {
@@ -2377,7 +2468,7 @@
     }
 
     function switchTab(tabName) {
-      const adminTabs = ["cotizador", "garantias", "historial", "dispositivos", "vitrina-admin"];
+      const adminTabs = ["trabajos-admin", "cotizador", "garantias", "historial", "dispositivos", "vitrina-admin"];
       if (adminTabs.includes(tabName) && !getSession()) {
         openAuthModal();
         return;
@@ -2390,6 +2481,7 @@
         sec.classList.toggle("active", sec.id === "tab-" + tabName);
       });
       if (tabName === "clientes") renderShowcase();
+      if (tabName === "trabajos-admin") renderAdminShowcaseGrid();
       if (tabName === "vitrina-admin") {
         syncWorkFormMode();
         renderAdminWorksList();
@@ -2670,7 +2762,7 @@
     function renderHistory() {
       const tbody = document.getElementById("history-tbody");
       const records = getRecords();
-      const admin = hasExclusiveAdmin();
+      const isStaff = Boolean(getSession());
 
       if (!records.length) {
         tbody.innerHTML = `<tr><td colspan="7" class="hint-text">Sin registros todavía.</td></tr>`;
@@ -2717,7 +2809,7 @@
                     : ""
                 }
                 ${
-                  admin
+                  isStaff
                     ? `<button type="button" class="action-btn danger mini" onclick="deleteRecord('${r.id}')">Eliminar</button>`
                     : ""
                 }
@@ -2730,8 +2822,8 @@
     }
 
     function deleteRecord(id) {
-      if (!hasExclusiveAdmin()) {
-        alert("Solo PC Admin en tu computadora puede eliminar registros.");
+      if (!getSession()) {
+        alert("Inicia sesión como administrador para eliminar registros.");
         return;
       }
       if (editingQuoteId === id) {
@@ -2744,7 +2836,7 @@
 
     function clearAllHistory() {
       if (!hasExclusiveAdmin()) {
-        alert("Solo PC Admin en tu computadora puede borrar el historial.");
+        alert("Solo PC Admin en tu computadora puede borrar todo el historial desde aquí.");
         return;
       }
       if (!confirm("¿Borrar todos los registros del historial local?")) return;
@@ -2866,10 +2958,11 @@
       if (adminNote) {
         adminNote.textContent = isAdmin
           ? "Sesión verificada en PC Admin: tienes control total sobre PINs, cupos e historial."
-          : "Solo la computadora vinculada en PC Admin puede cambiar PINs, liberar cupos o borrar el historial.";
+          : "Solo la computadora vinculada en PC Admin puede cambiar PINs, liberar cupos o borrar todo el historial.";
       }
 
       renderShowcase();
+      renderAdminShowcaseGrid();
       renderAdminWorksList();
       syncQuoteFormMode();
       syncWorkFormMode();
@@ -2921,12 +3014,15 @@
       });
 
       onSnapshot(collection(db, "showcase_works"), (snap) => {
-        if (!snap.empty) {
-          const cloudWorks = snap.docs.map((d) => d.data());
+        const cloudWorks = snap.docs.map((d) => d.data());
+        if (cloudWorks.length > 0) {
           saveWorks(cloudWorks);
-          renderShowcase();
-          renderAdminWorksList();
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.works);
         }
+        renderShowcase();
+        renderAdminShowcaseGrid();
+        renderAdminWorksList();
       });
     };
 
@@ -2948,7 +3044,7 @@
       }
       refreshUI();
       if (getSession()) {
-        switchTab("cotizador");
+        switchTab("trabajos-admin");
       } else {
         switchTab("clientes");
       }
