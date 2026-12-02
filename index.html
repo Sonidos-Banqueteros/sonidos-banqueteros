@@ -1323,7 +1323,7 @@
         <div class="surface-card">
           <h2>Administración (Exclusiva PC Admin)</h2>
           <p id="admin-lock-note" class="hint-text" style="margin-bottom: 12px;">
-            Solo la computadora vinculada en <strong>PC Admin</strong> puede cambiar PINs, liberar cupos o borrar el historial.
+            Solo la computadora vinculada en <strong>PC Admin</strong> puede cambiar PINs, liberar cupos o borrar todo el historial.
           </p>
 
           <div class="fields-grid">
@@ -2644,12 +2644,8 @@
 
       if (window.__CLOUD_DB__) {
         try {
-          const { db, collection, addDoc, doc, setDoc } = window.__CLOUD_DB__;
-          if (isUpdate) {
-            await setDoc(doc(collection(db, "records"), record.id), record, { merge: true });
-          } else {
-            await addDoc(collection(db, "records"), record);
-          }
+          const { db, collection, doc, setDoc } = window.__CLOUD_DB__;
+          await setDoc(doc(collection(db, "records"), record.id), record);
         } catch (err) {
           console.warn("Error guardando en nube:", err);
         }
@@ -2821,7 +2817,7 @@
         .join("");
     }
 
-    function deleteRecord(id) {
+    async function deleteRecord(id) {
       if (!getSession()) {
         alert("Inicia sesión como administrador para eliminar registros.");
         return;
@@ -2832,6 +2828,15 @@
       const updated = getRecords().filter((r) => r.id !== id);
       saveRecords(updated);
       renderHistory();
+
+      if (window.__CLOUD_DB__) {
+        try {
+          const { db, collection, doc, deleteDoc } = window.__CLOUD_DB__;
+          await deleteDoc(doc(collection(db, "records"), id));
+        } catch (err) {
+          console.warn("Error eliminando registro en nube:", err);
+        }
+      }
     }
 
     function clearAllHistory() {
@@ -2987,11 +2992,9 @@
 
       const qRecords = query(collection(db, "records"), orderBy("id", "desc"));
       onSnapshot(qRecords, (snap) => {
-        const cloudRecords = snap.docs.map((d) => d.data());
-        if (cloudRecords.length) {
-          saveRecords(cloudRecords);
-          renderHistory();
-        }
+        const cloudRecords = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        saveRecords(cloudRecords);
+        renderHistory();
       });
 
       onSnapshot(collection(db, "devices"), (snap) => {
