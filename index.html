@@ -337,6 +337,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+
+    .editing-banner {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .editing-banner.active {
+      display: flex;
     }
 
     /* VITRINA CLIENTE */
@@ -762,6 +782,11 @@
       color: #041b0c;
     }
 
+    .action-btn.warn {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #181002;
+    }
+
     .action-btn.pdf-btn {
       background: linear-gradient(135deg, #0284c7, #00d2ff);
       color: #041322;
@@ -1037,7 +1062,13 @@
     <section id="tab-cotizador" class="view-section">
       <div class="two-col">
         <div class="surface-card">
-          <h2>Nueva Cotización y Avance del Trabajo</h2>
+          <h2 id="cot-form-title">Nueva Cotización y Avance del Trabajo</h2>
+
+          <div id="cot-edit-banner" class="editing-banner">
+            <span id="cot-edit-label">Editando cotización existente</span>
+            <button type="button" class="action-btn ghost mini" onclick="cancelQuoteEdit()">Cancelar edición</button>
+          </div>
+
           <div class="fields-grid">
             <div class="input-group">
               <label for="cot-cliente">Cliente / Vehículo</label>
@@ -1098,7 +1129,7 @@
 
           <div class="action-row">
             <button type="button" class="action-btn" onclick="addQuoteItem()">Agregar concepto</button>
-            <button type="button" class="action-btn confirm" onclick="saveQuoteRecord()">Guardar cotización</button>
+            <button type="button" id="cot-save-btn" class="action-btn confirm" onclick="saveQuoteRecord()">Guardar cotización</button>
             <button type="button" class="action-btn ghost" onclick="clearQuoteDraft()">Limpiar</button>
           </div>
 
@@ -1296,7 +1327,13 @@
     <section id="tab-vitrina-admin" class="view-section">
       <div class="two-col">
         <div class="surface-card">
-          <h2>Publicar Trabajo para la Vista de Clientes</h2>
+          <h2 id="work-form-title">Publicar Trabajo para la Vista de Clientes</h2>
+
+          <div id="work-edit-banner" class="editing-banner">
+            <span id="work-edit-label">Editando trabajo de la vitrina</span>
+            <button type="button" class="action-btn ghost mini" onclick="cancelWorkEdit()">Cancelar edición</button>
+          </div>
+
           <div class="fields-grid">
             <div class="input-group">
               <label for="work-title">Título del trabajo</label>
@@ -1340,7 +1377,7 @@
             </div>
           </div>
           <div class="action-row">
-            <button type="button" class="action-btn confirm" onclick="addShowcaseWork()">Publicar en Vitrina Cliente</button>
+            <button type="button" id="work-save-btn" class="action-btn confirm" onclick="addShowcaseWork()">Publicar en Vitrina Cliente</button>
             <button type="button" class="action-btn ghost" onclick="resetShowcaseDefaults()">Restaurar ejemplos base</button>
           </div>
         </div>
@@ -1497,6 +1534,8 @@
       final: ""
     };
     let uploadedWorkImage = "";
+    let editingQuoteId = null;
+    let editingWorkId = null;
 
     function compressImageFile(file, maxWidth = 800, quality = 0.72) {
       return new Promise((resolve, reject) => {
@@ -1670,6 +1709,63 @@
         .join("");
     }
 
+    function syncWorkFormMode() {
+      const banner = document.getElementById("work-edit-banner");
+      const label = document.getElementById("work-edit-label");
+      const saveBtn = document.getElementById("work-save-btn");
+
+      if (editingWorkId) {
+        banner.classList.add("active");
+        label.textContent = "Modificando trabajo publicado (" + editingWorkId + ")";
+        saveBtn.textContent = "Guardar cambios";
+        saveBtn.className = "action-btn warn";
+      } else {
+        banner.classList.remove("active");
+        saveBtn.textContent = "Publicar en Vitrina Cliente";
+        saveBtn.className = "action-btn confirm";
+      }
+    }
+
+    function startEditShowcaseWork(id) {
+      const works = getWorks();
+      const target = works.find((w) => w.id === id);
+      if (!target) return;
+
+      editingWorkId = target.id;
+      document.getElementById("work-title").value = target.title || "";
+      document.getElementById("work-cat").value = target.category || "Cajones Banqueteros";
+      document.getElementById("work-vehicle").value = target.vehicle || "";
+      document.getElementById("work-ref").value = target.refText || "";
+      document.getElementById("work-desc").value = target.desc || "";
+      document.getElementById("work-process").value = target.process || "";
+
+      uploadedWorkImage = "";
+      document.getElementById("work-img-file").value = "";
+      if (target.image && target.image.startsWith("data:image/")) {
+        uploadedWorkImage = target.image;
+        document.getElementById("work-img").value = "";
+        document.getElementById("name-work-img").textContent = "Foto actual guardada";
+      } else {
+        document.getElementById("work-img").value = target.image || "";
+        document.getElementById("name-work-img").textContent = target.image ? "Enlace o ruta actual" : "Usa ./logosbs.jpeg por defecto";
+      }
+
+      syncWorkFormMode();
+      switchTab("vitrina-admin");
+      document.getElementById("work-title").focus();
+    }
+
+    function cancelWorkEdit() {
+      editingWorkId = null;
+      document.getElementById("work-title").value = "";
+      document.getElementById("work-vehicle").value = "";
+      document.getElementById("work-ref").value = "";
+      document.getElementById("work-desc").value = "";
+      document.getElementById("work-process").value = "";
+      clearWorkPhoto();
+      syncWorkFormMode();
+    }
+
     function renderAdminWorksList() {
       const list = document.getElementById("admin-works-list");
       if (!list) return;
@@ -1688,7 +1784,10 @@
               <strong>${escapeHtml(w.title)}</strong>
               <div class="hint-text">${escapeHtml(w.category)} • ${escapeHtml(w.vehicle || "")}</div>
             </div>
-            <button type="button" class="action-btn danger mini" onclick="deleteShowcaseWork('${w.id}')">Quitar</button>
+            <div class="row-actions">
+              <button type="button" class="action-btn warn mini" onclick="startEditShowcaseWork('${w.id}')">Editar</button>
+              <button type="button" class="action-btn danger mini" onclick="deleteShowcaseWork('${w.id}')">Quitar</button>
+            </div>
           </div>
         `
         )
@@ -1697,7 +1796,7 @@
 
     async function addShowcaseWork() {
       if (!getSession()) {
-        alert("Inicia sesión como administrador para publicar trabajos.");
+        alert("Inicia sesión como administrador para publicar o editar trabajos.");
         return;
       }
       const title = document.getElementById("work-title").value.trim();
@@ -1714,6 +1813,34 @@
         return;
       }
 
+      const works = getWorks();
+
+      if (editingWorkId) {
+        const idx = works.findIndex((w) => w.id === editingWorkId);
+        const updatedWork = {
+          id: editingWorkId,
+          title,
+          category,
+          vehicle,
+          refText,
+          image,
+          desc,
+          process
+        };
+        if (idx !== -1) {
+          works[idx] = updatedWork;
+        } else {
+          works.unshift(updatedWork);
+        }
+        saveWorks(works);
+        await syncWorkToCloud(updatedWork);
+        cancelWorkEdit();
+        renderShowcase();
+        renderAdminWorksList();
+        alert("Trabajo actualizado en la vitrina.");
+        return;
+      }
+
       const work = {
         id: "WRK-" + Date.now(),
         title,
@@ -1725,18 +1852,11 @@
         process
       };
 
-      const works = getWorks();
       works.unshift(work);
       saveWorks(works);
       await syncWorkToCloud(work);
 
-      document.getElementById("work-title").value = "";
-      document.getElementById("work-vehicle").value = "";
-      document.getElementById("work-ref").value = "";
-      document.getElementById("work-desc").value = "";
-      document.getElementById("work-process").value = "";
-      clearWorkPhoto();
-
+      cancelWorkEdit();
       renderShowcase();
       renderAdminWorksList();
       alert("Trabajo publicado en la vista de clientes.");
@@ -1768,6 +1888,9 @@
 
     async function deleteShowcaseWork(id) {
       if (!getSession()) return;
+      if (editingWorkId === id) {
+        cancelWorkEdit();
+      }
       const works = getWorks().filter((w) => w.id !== id);
       saveWorks(works);
       await syncWorkToCloud(null, id);
@@ -1776,6 +1899,7 @@
     }
 
     function resetShowcaseDefaults() {
+      cancelWorkEdit();
       saveWorks([...DEFAULT_WORKS]);
       renderShowcase();
       renderAdminWorksList();
@@ -2266,11 +2390,75 @@
         sec.classList.toggle("active", sec.id === "tab-" + tabName);
       });
       if (tabName === "clientes") renderShowcase();
-      if (tabName === "vitrina-admin") renderAdminWorksList();
-      if (tabName === "cotizador") updateStagePreview();
+      if (tabName === "vitrina-admin") {
+        syncWorkFormMode();
+        renderAdminWorksList();
+      }
+      if (tabName === "cotizador") {
+        syncQuoteFormMode();
+        updateStagePreview();
+        renderQuoteSummary();
+      }
       if (tabName === "garantias") updateWarrantyPreview();
       if (tabName === "historial") renderHistory();
       if (tabName === "dispositivos") renderDevices();
+    }
+
+    function syncQuoteFormMode() {
+      const banner = document.getElementById("cot-edit-banner");
+      const label = document.getElementById("cot-edit-label");
+      const saveBtn = document.getElementById("cot-save-btn");
+
+      if (editingQuoteId) {
+        banner.classList.add("active");
+        label.textContent = "Modificando cotización (" + editingQuoteId + ")";
+        saveBtn.textContent = "Actualizar cotización";
+        saveBtn.className = "action-btn warn";
+      } else {
+        banner.classList.remove("active");
+        saveBtn.textContent = "Guardar cotización";
+        saveBtn.className = "action-btn confirm";
+      }
+    }
+
+    function startEditQuoteRecord(recordId) {
+      const rec = getRecords().find((r) => r.id === recordId);
+      if (!rec || rec.type !== "Cotización") return;
+
+      editingQuoteId = rec.id;
+      const meta = rec.quoteMeta || {};
+
+      document.getElementById("cot-cliente").value = meta.client || rec.client || "";
+      document.getElementById("cot-telefono").value = meta.phone || "";
+      document.getElementById("cot-instalacion").value = meta.install != null ? meta.install : 0;
+      document.getElementById("cot-notas").value = meta.notes != null ? meta.notes : rec.detail || "";
+      quoteItems = Array.isArray(meta.items) ? meta.items.map((x) => ({ ...x })) : [];
+
+      const imgs = rec.stageImages || {};
+      stageImages = {
+        progress: imgs.progress && imgs.progress.startsWith("data:image/") ? imgs.progress : "",
+        final: imgs.final && imgs.final.startsWith("data:image/") ? imgs.final : ""
+      };
+      document.getElementById("cot-img-proceso-file").value = "";
+      document.getElementById("cot-img-final-file").value = "";
+      document.getElementById("cot-img-proceso-url").value =
+        imgs.progress && !imgs.progress.startsWith("data:image/") ? imgs.progress : "";
+      document.getElementById("cot-img-final-url").value =
+        imgs.final && !imgs.final.startsWith("data:image/") ? imgs.final : "";
+      document.getElementById("name-progress").textContent = imgs.progress ? "Foto actual cargada" : "Sin foto cargada";
+      document.getElementById("name-final").textContent = imgs.final ? "Foto actual cargada" : "Sin foto cargada";
+
+      syncQuoteFormMode();
+      switchTab("cotizador");
+      updateStagePreview();
+      renderQuoteSummary();
+      document.getElementById("cot-cliente").focus();
+    }
+
+    function cancelQuoteEdit() {
+      editingQuoteId = null;
+      clearQuoteDraft();
+      syncQuoteFormMode();
     }
 
     function addQuoteItem() {
@@ -2348,15 +2536,28 @@
       renderQuoteSummary();
     }
 
-    async function persistRecord(record) {
+    async function persistRecord(record, isUpdate = false) {
       const records = getRecords();
-      records.unshift(record);
+      if (isUpdate) {
+        const idx = records.findIndex((r) => r.id === record.id);
+        if (idx !== -1) {
+          records[idx] = record;
+        } else {
+          records.unshift(record);
+        }
+      } else {
+        records.unshift(record);
+      }
       saveRecords(records);
 
       if (window.__CLOUD_DB__) {
         try {
-          const { db, collection, addDoc } = window.__CLOUD_DB__;
-          await addDoc(collection(db, "records"), record);
+          const { db, collection, addDoc, doc, setDoc } = window.__CLOUD_DB__;
+          if (isUpdate) {
+            await setDoc(doc(collection(db, "records"), record.id), record, { merge: true });
+          } else {
+            await addDoc(collection(db, "records"), record);
+          }
         } catch (err) {
           console.warn("Error guardando en nube:", err);
         }
@@ -2384,22 +2585,38 @@
       if (notes) detailParts.push(notes);
       if (phone) detailParts.push("Tel: " + phone);
 
+      const wasEditing = Boolean(editingQuoteId);
+      const existingRec = wasEditing ? getRecords().find((r) => r.id === editingQuoteId) : null;
+
       const record = {
-        id: "REC-" + Date.now(),
-        date: new Date().toLocaleString("es-MX", { dateStyle: "short", timeStyle: "short" }),
+        id: wasEditing ? editingQuoteId : "REC-" + Date.now(),
+        date:
+          existingRec && existingRec.date
+            ? existingRec.date
+            : new Date().toLocaleString("es-MX", { dateStyle: "short", timeStyle: "short" }),
         type: "Cotización",
         client,
         detail: detailParts.join(" • ") || "Cotización de audio",
         amountOrTerm: "$" + total.toFixed(2),
         boss: BOSS_LABELS[session.boss],
         deviceId: session.deviceId,
-        stageImages: imgs
+        stageImages: imgs,
+        quoteMeta: {
+          client,
+          phone,
+          notes,
+          install,
+          items: quoteItems.map((x) => ({ ...x }))
+        }
       };
 
-      await persistRecord(record);
+      await persistRecord(record, wasEditing);
+      editingQuoteId = null;
       clearQuoteDraft();
+      syncQuoteFormMode();
       renderHistory();
-      alert("Cotización guardada con sus fotos.");
+      switchTab("historial");
+      alert(wasEditing ? "Cotización actualizada." : "Cotización guardada con sus fotos.");
     }
 
     async function saveWarrantyRecord(alsoDownloadPdf) {
@@ -2429,7 +2646,7 @@
         warrantyData: wData
       };
 
-      await persistRecord(record);
+      await persistRecord(record, false);
       renderHistory();
       if (alsoDownloadPdf) {
         openWarrantyPdfWindow(wData);
@@ -2485,6 +2702,11 @@
             <td>
               <div class="row-actions">
                 ${
+                  r.type === "Cotización"
+                    ? `<button type="button" class="action-btn warn mini" onclick="startEditQuoteRecord('${r.id}')">Editar</button>`
+                    : ""
+                }
+                ${
                   r.type === "Garantía" && r.warrantyData
                     ? `<button type="button" class="action-btn pdf-btn mini" onclick="downloadSavedWarrantyPdf('${r.id}')">PDF</button>`
                     : ""
@@ -2512,6 +2734,9 @@
         alert("Solo PC Admin en tu computadora puede eliminar registros.");
         return;
       }
+      if (editingQuoteId === id) {
+        cancelQuoteEdit();
+      }
       const updated = getRecords().filter((r) => r.id !== id);
       saveRecords(updated);
       renderHistory();
@@ -2523,6 +2748,8 @@
         return;
       }
       if (!confirm("¿Borrar todos los registros del historial local?")) return;
+      editingQuoteId = null;
+      syncQuoteFormMode();
       saveRecords([]);
       renderHistory();
       const fb = document.getElementById("admin-feedback");
@@ -2644,6 +2871,8 @@
 
       renderShowcase();
       renderAdminWorksList();
+      syncQuoteFormMode();
+      syncWorkFormMode();
       updateStagePreview();
       updateWarrantyPreview();
       renderQuoteSummary();
