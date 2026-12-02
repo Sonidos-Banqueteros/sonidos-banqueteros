@@ -770,7 +770,7 @@
     </section>
   </div>
 
-  <!-- FIREBASE / FIRESTORE OPCIONAL -->
+  <!-- FIREBASE / FIRESTORE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -786,13 +786,15 @@
       orderBy
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
     const firebaseConfig = {
-      apiKey: "",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
+      apiKey: "AIzaSyAWUU6Jjt-Pi2rsgyNVV3SEzaPeh8TbeTA",
+      authDomain: "sonidos-banqueteros.firebaseapp.com",
+      projectId: "sonidos-banqueteros",
+      storageBucket: "sonidos-banqueteros.firebasestorage.app",
+      messagingSenderId: "45065504533",
+      appId: "1:45065504533:web:76c2cb8ba16cddaaddcb1c",
+      measurementId: "G-LKRZPCFQEF"
     };
 
     window.__CLOUD_DB__ = null;
