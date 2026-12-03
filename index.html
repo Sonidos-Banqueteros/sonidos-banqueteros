@@ -1315,7 +1315,7 @@
         <div class="surface-card">
           <h2>Estado de Dispositivos</h2>
           <p class="hint-text" style="margin-bottom: 12px;">
-            <strong>PC Admin</strong> es exclusivo de tu computadora. Los perfiles <strong>Boche</strong>, <strong>Luis</strong> y <strong>Gabo</strong> son para los teléfonos.
+            <strong>PC Admin</strong> es para tu computadora. Los perfiles <strong>Boche</strong>, <strong>Luis</strong> y <strong>Gabo</strong> son para los teléfonos o equipos del staff.
           </p>
           <div id="devices-container"></div>
         </div>
@@ -1323,7 +1323,7 @@
         <div class="surface-card">
           <h2>Administración (Exclusiva PC Admin)</h2>
           <p id="admin-lock-note" class="hint-text" style="margin-bottom: 12px;">
-            Solo la computadora vinculada en <strong>PC Admin</strong> puede cambiar PINs, liberar cupos o borrar todo el historial.
+            Inicia sesión en <strong>PC Admin</strong> para cambiar PINs, liberar cupos o borrar todo el historial.
           </p>
 
           <div class="fields-grid">
@@ -1500,9 +1500,9 @@
     }
 
     const STORAGE_KEYS = {
-      session: "csb_session_v4",
-      pins: "csb_pins_v4",
-      devices: "csb_devices_v4",
+      session: "csb_session_v5",
+      pins: "csb_pins_v5",
+      devices: "csb_devices_v5",
       records: "csb_records_v4",
       works: "csb_works_v1"
     };
@@ -2311,10 +2311,10 @@
     }
 
     function getDeviceId() {
-      let id = localStorage.getItem("csb_device_id");
+      let id = localStorage.getItem("csb_device_id_v5");
       if (!id) {
         id = "DEV-" + Math.random().toString(36).substring(2, 8).toUpperCase();
-        localStorage.setItem("csb_device_id", id);
+        localStorage.setItem("csb_device_id_v5", id);
       }
       return id;
     }
@@ -2369,15 +2369,8 @@
     }
 
     function hasExclusiveAdmin() {
-      const devices = getDevices();
-      const adminSlot = devices.AdminPC;
       const session = getSession();
-      const myDeviceId = getDeviceId();
-
-      if (!adminSlot || !adminSlot.deviceId) return false;
-      const isThisPc = adminSlot.deviceId === myDeviceId;
-      const sessionMatchesAdmin = session && session.boss === "AdminPC" && session.deviceId === myDeviceId;
-      return isThisPc && Boolean(sessionMatchesAdmin);
+      return Boolean(session && session.boss === "AdminPC");
     }
 
     function selectBoss(boss) {
@@ -2853,7 +2846,7 @@
 
     function clearAllHistory() {
       if (!hasExclusiveAdmin()) {
-        alert("Solo PC Admin en tu computadora puede borrar todo el historial desde aquí.");
+        alert("Inicia sesión como PC Admin para borrar todo el historial desde aquí.");
         return;
       }
       if (!confirm("¿Borrar todos los registros del historial local?")) return;
@@ -2887,7 +2880,7 @@
                   ${isLinked ? "Vinculado" : "Disponible"}
                 </span>
                 ${
-                  isLinked && admin && slot !== "AdminPC"
+                  isLinked && admin
                     ? `<button type="button" class="action-btn ghost mini" onclick="releaseDeviceSlot('${slot}')">Liberar Cupo</button>`
                     : ""
                 }
@@ -2901,10 +2894,6 @@
     async function releaseDeviceSlot(slot) {
       if (!hasExclusiveAdmin()) {
         alert("Solo PC Admin puede liberar cupos.");
-        return;
-      }
-      if (slot === "AdminPC") {
-        alert("PC Admin está bloqueada exclusivamente para tu computadora.");
         return;
       }
       const devices = getDevices();
@@ -2975,7 +2964,7 @@
       if (adminNote) {
         adminNote.textContent = isAdmin
           ? "Sesión verificada en PC Admin: tienes control total sobre PINs, cupos e historial."
-          : "Solo la computadora vinculada en PC Admin puede cambiar PINs, liberar cupos o borrar todo el historial.";
+          : "Inicia sesión en PC Admin para cambiar PINs, liberar cupos o borrar todo el historial.";
       }
 
       renderShowcase();
