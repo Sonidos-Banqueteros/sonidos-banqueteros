@@ -2420,18 +2420,10 @@
 
       const myDeviceId = getDeviceId();
 
-      if (selectedBoss === "AdminPC") {
-        if (isMobileBrowser()) {
-          msg.textContent = "PC Admin solo se puede vincular desde tu computadora.";
-          msg.className = "feedback-text";
-          return;
-        }
-        const devices = getDevices();
-        if (devices.AdminPC && devices.AdminPC.deviceId && devices.AdminPC.deviceId !== myDeviceId) {
-          msg.textContent = "PC Admin ya está asignada exclusivamente a otra computadora (" + devices.AdminPC.deviceId + ").";
-          msg.className = "feedback-text";
-          return;
-        }
+      if (selectedBoss === "AdminPC" && isMobileBrowser()) {
+        msg.textContent = "PC Admin solo se puede vincular desde tu computadora.";
+        msg.className = "feedback-text";
+        return;
       }
 
       const devices = getDevices();
